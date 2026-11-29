@@ -22,7 +22,7 @@ public class MenuController : MonoBehaviour
     public void PlayGame()
     {
         PlayInSound();
-        SceneTransition.LoadScene("TutQuarto", 1f);
+        SceneTransition.LoadScene("01_Quarto", 1f);
     }
 
     public void QuitGame()

@@ -10,20 +10,21 @@ using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 public static class BecoBuilder
 {
-    const string Template = "Assets/Scenes/Lab_Corredor_Perseg.unity";
-    const string BecoScene = "Assets/Scenes/Beco.unity";
-    const string SonhoScene = "Assets/Scenes/Sonho.unity";
+    const string Template = "Assets/Scenes/06_Lab_Perseguicao.unity";
+    const string BecoScene = "Assets/Scenes/07_Beco.unity";
+    const string SonhoScene = "Assets/Scenes/10_Sonho.unity";
     const string BecoArt = "Assets/Art/Cenarios/Beco/";
     const string SonhoArt = "Assets/Art/Cenarios/Sonho/";
     const string DeitarArt = "Assets/Art/Bigode/Deitar/";
     const string EscArt = "Assets/Art/Cenarios/Esconderijo/";
-    const string Beco2Scene = "Assets/Scenes/Beco2.unity";
-    const string EscScene = "Assets/Scenes/Esconderijo.unity";
+    const string Beco2Scene = "Assets/Scenes/08_Beco2.unity";
+    const string EscScene = "Assets/Scenes/09_Esconderijo.unity";
     const int GroundLayer = 6;
     const int EnemyLayer = 8;
     const float BgHeight = 18f;
@@ -66,7 +67,7 @@ public static class BecoBuilder
     public static void AddLabFloorToOpenScene()
     {
         var scene = SceneManager.GetActiveScene();
-        if (scene.name != "Beco")
+        if (scene.name != "07_Beco")
         {
             EditorUtility.DisplayDialog("Chao da janela", "Abra a cena Beco primeiro.", "OK");
             return;
@@ -114,6 +115,425 @@ public static class BecoBuilder
 
     // The Beco scene is hand-tuned by Giuliana now: it is only PATCHED (never rebuilt).
     // Beco2 and Esconderijo are rebuilt from scratch. Sonho is left as it is.
+    public static void BatchBuildLar()
+    {
+        try
+        {
+            ImportLarArt();
+            BuildLar();
+            AddToBuildSettings();
+            AssetDatabase.SaveAssets();
+            string shots = Environment.GetEnvironmentVariable("SHOT_DIR");
+            if (!string.IsNullOrEmpty(shots))
+            {
+                Directory.CreateDirectory(shots);
+                EditorSceneManager.OpenScene(LarScene, OpenSceneMode.Single);
+                Shot(shots, "_aquecimento.png", new Vector3(14f, 5f, -10f), 8f);
+                Shot(shots, "lar_inicio.png", new Vector3(14f, 5f, -10f), 8f);
+                Shot(shots, "lar_casa.png", new Vector3(46f, 5f, -10f), 8f);
+                Shot(shots, "lar_geral.png", new Vector3(31f, 5f, -10f), 18f, 2400, 1350);
+            }
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+    }
+
+    const string LarArt = "Assets/Art/Cenarios/Lar/";
+    const string LarScene = "Assets/Scenes/13_Lar.unity";
+    const float LarPpu = 40f;
+
+    static void ImportLarArt()
+    {
+        AssetDatabase.Refresh();
+        Imp(LarArt + "Lar_FundoSemLua.png", 951f / 23f, SpriteAlignment.BottomLeft);
+        Imp(LarArt + "Lar_Casa.png", LarPpu, SpriteAlignment.BottomLeft);
+        Imp(LarArt + "Lar_Calcada.png", LarPpu, SpriteAlignment.TopLeft);
+        Imp(LarArt + "Lar_Rua.png", LarPpu, SpriteAlignment.TopLeft);
+        Imp(LarArt + "Lar_Quintal_Chao.png", LarPpu, SpriteAlignment.TopLeft);
+        Imp(LarArt + "Lar_Arvore.png", 523f / 13f, SpriteAlignment.BottomCenter);
+        Imp(LarArt + "Lar_Poste.png", 517f / 9.5f, SpriteAlignment.BottomCenter);
+        Imp(LarArt + "Lar_Cerca2.png", 420f / 2.4f, SpriteAlignment.BottomCenter);
+        Imp(LarArt + "Lar_Caixa.png", 815f / 1.6f, SpriteAlignment.BottomCenter);
+        Imp(LarArt + "Ceu_Dia.png", 10f, SpriteAlignment.BottomLeft);
+        Imp(LarArt + "Lar_Sol.png", 16f, SpriteAlignment.Center);
+        Imp(LarArt + "Ceu_Amanhecer.png", 10f, SpriteAlignment.BottomLeft);
+    }
+
+    // ================================================================== LAR: back home in the morning (final scene)
+    static void BuildLar()
+    {
+        var c = OpenFromTemplate(LarScene);
+        const float L = 62f;
+        var bg = new GameObject("Fundo").transform; bg.SetParent(c.level, false);
+        var props = new GameObject("Objetos").transform; props.SetParent(c.level, false);
+        if (c.dog != null) UnityEngine.Object.DestroyImmediate(c.dog);
+
+        // neighbourhood background (repainted as day), alternating mirrored copies
+        var fundo = Spr(LarArt + "Lar_FundoSemLua.png");
+        float fw = fundo.bounds.size.x;
+        int n = 0;
+        for (float x = -2f; x < L + 2f; x += fw, n++)
+        {
+            var go = Sprite(c, "Bairro_Fundo", fundo, n % 2 == 1 ? x + fw : x, -6f, -20, bg);
+            go.GetComponent<SpriteRenderer>().flipX = n % 2 == 1;
+        }
+
+        Sprite(c, "Sol", Spr(LarArt + "Lar_Sol.png"), 34f, 12.5f, -19, bg);
+
+        // ground: sidewalk on top, street below
+        var calcada = Spr(LarArt + "Lar_Calcada.png");
+        var rua = Spr(LarArt + "Lar_Rua.png");
+        for (float x = -2f; x < L + 2f; x += calcada.bounds.size.x - 0.02f)
+        {
+            Sprite(c, "Calcada", calcada, x, 0.12f, -8, bg);
+            Sprite(c, "Rua", rua, x, 0.12f - calcada.bounds.size.y + 0.05f, -9, bg);
+        }
+
+        // props along the way
+        Sprite(c, "Arvore", Spr(LarArt + "Lar_Arvore.png"), 13f, -0.1f, -12, props);
+        Sprite(c, "Poste", Spr(LarArt + "Lar_Poste.png"), 24f, 0f, -11, props);
+        Sprite(c, "Poste", Spr(LarArt + "Lar_Poste.png"), 38f, 0f, -11, props);
+        var cerca = Spr(LarArt + "Lar_Cerca2.png");
+        Sprite(c, "Cerca", cerca, 31f, 0f, -10, props);
+
+        // the house: bottom-left at (houseX, 0)
+        float houseX = 42f;
+        var casa = Spr(LarArt + "Lar_Casa.png");
+        Sprite(c, "Casa_do_Bigode", casa, houseX, -0.05f, -10, props);
+        Vector2 H(float px, float pyFromTop) => new Vector2(houseX + px / LarPpu, -0.05f + (499f - pyFromTop) / LarPpu);
+        // porch roof (flat top) and window sill: one-way platforms
+        var roofL = H(219f, 274f); var roofR = H(354f, 274f);
+        OneWay(c, props, "Telhadinho", roofL.x, roofR.x, roofL.y);
+        var sillL = H(234f, 249f); var sillR = H(339f, 249f);
+        OneWay(c, props, "Janela_Parapeito", sillL.x, sillR.x, sillL.y);
+        // crate next to the door to reach the porch roof
+        var crate = Sprite(c, "Caixa", Spr(LarArt + "Lar_Caixa.png"), roofL.x - 1.3f, 0f, 3, props);
+        ColliderOnSprite(crate, 0.95f, 0.95f);
+
+        // ending at the window
+        var win = H(286f, 220f);
+        c.end.transform.position = new Vector3(win.x, win.y + 0.5f, 0f);
+
+        Narration(c, "Narrador_Rua", "Espera... esse cheiro de grama molhada... Essa rua... eu lembro dela!", 1f, 0f, 9f, 6f);
+        Narration(c, "Narrador_Familiar", "As casas, os postes... tudo parece familiar. Estamos perto, Bigode!", 19f, 0f, 27f, 6f);
+        Narration(c, "Narrador_Casa", "Olha, Bigode! A porta vermelha, os vasos de flores... a sua casa!", 35f, 0f, 42f, 6f);
+        Narration(c, "Narrador_Janela", "A porta está trancada... mas a janela do quarto ficou aberta! Sobe pela caixa e pelo telhadinho!", 42f, 0f, roofL.x - 0.2f, 6f);
+
+        Lamp(c, win.x, win.y + 1f, new Color(1f, 0.85f, 0.6f), 4f, 0.6f);   // warm light from the bedroom
+
+        SetupCommon(c, new Vector2(4f, 0.02f), new Vector2(-4f, 0f), L, -3.6f, 16f,
+                    new Color(1f, 0.97f, 0.92f), 1f,
+                    "Pressione E para miar", "Miau! A dona reconheceu o Bigode. Depois de tudo, ele finalmente voltou para casa.",
+                    "00_Menu", new Vector2(win.x, win.y + 0.5f));
+        var le = new SerializedObject(c.end.GetComponentInChildren<LevelEndTrigger>());
+        le.FindProperty("delayBeforeNextScene").floatValue = 6f;
+        le.ApplyModifiedPropertiesWithoutUndo();
+        Finish(c);
+    }
+
+    // ================================================================== DESPERTAR + PARQUE
+    const string DespArt = "Assets/Art/Cenarios/Despertar/";
+    const string ParqueArt = "Assets/Art/Cenarios/Parque/";
+    const string AguiaArt = "Assets/Art/Aguia/";
+    const string DespScene = "Assets/Scenes/11_Despertar.unity";
+    const string ParqueScene = "Assets/Scenes/12_Parque.unity";
+    const float BoostedJump = 10f;
+
+    public static void BatchBuildDespertarParque()
+    {
+        try
+        {
+            ImportArt();
+            ImportLarArt();
+            ImportDespParqueArt();
+            BuildDespertar();
+            BuildParque();
+            BuildLar();
+            PatchSonhoNext("11_Despertar");
+            AddToBuildSettings();
+            AssetDatabase.SaveAssets();
+            string shots = Environment.GetEnvironmentVariable("SHOT_DIR");
+            if (!string.IsNullOrEmpty(shots))
+            {
+                Directory.CreateDirectory(shots);
+                var s = EditorSceneManager.OpenScene(DespScene, OpenSceneMode.Single);
+                Shot(shots, "_aquecimento.png", new Vector3(14f, 5f, -10f), 8f);
+                Shot(shots, "desp_inicio.png", new Vector3(14f, 5f, -10f), 8f);
+                Shot(shots, "desp_lixeira_grade.png", new Vector3(40f, 5f, -10f), 8f);
+                s = EditorSceneManager.OpenScene(ParqueScene, OpenSceneMode.Single);
+                Shot(shots, "parque_inicio.png", new Vector3(14f, 5f, -10f), 8f);
+                Shot(shots, "parque_lago.png", new Vector3(48f, 6f, -10f), 8f);
+                Shot(shots, "parque_lago2.png", new Vector3(74f, 6f, -10f), 8f);
+                Shot(shots, "parque_arvore.png", new Vector3(100f, 6f, -10f), 8f);
+                Shot(shots, "parque_geral.png", new Vector3(66f, 7f, -10f), 36f, 2400, 1350);
+                EditorSceneManager.OpenScene(LarScene, OpenSceneMode.Single);
+                Shot(shots, "lar_casa.png", new Vector3(48f, 7f, -10f), 8f);
+            }
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+    }
+
+    static void ImportDespParqueArt()
+    {
+        AssetDatabase.Refresh();
+        Imp(DespArt + "Despertar_Fundo_A.png", 1168f / BgHeight, SpriteAlignment.BottomLeft);
+        Imp(DespArt + "Despertar_Fundo_B.png", 1168f / BgHeight, SpriteAlignment.BottomLeft);
+        Imp(DespArt + "Despertar_Lixeira.png", 911f / 3.4f, SpriteAlignment.BottomCenter);
+        Imp(DespArt + "Despertar_Grade.png", 389f / 4.4f, SpriteAlignment.BottomCenter);
+        Imp(ParqueArt + "Parque_Vitoria.png", 914f / 3.2f, SpriteAlignment.TopCenter);
+        Imp(ParqueArt + "Parque_Vitoria_Afundando.png", 912f / 3.2f, SpriteAlignment.TopCenter);
+        Imp(ParqueArt + "Parque_Agua.png", 64f, SpriteAlignment.TopLeft);
+        Imp(ParqueArt + "Parque_Grama.png", 64f, SpriteAlignment.TopLeft);
+        Imp(ParqueArt + "Parque_Arvore.png", 936f / 7.5f, SpriteAlignment.BottomCenter);
+        Imp(ParqueArt + "Parque_Arbustos.png", 903f / 5f, SpriteAlignment.BottomCenter);
+        Imp(ParqueArt + "Parque_Ponte.png", 911f / 8f, SpriteAlignment.BottomCenter);
+        Imp(ParqueArt + "Parque_Banco.png", 883f / 2.6f, SpriteAlignment.BottomCenter);
+        for (int i = 0; i < 9; i++) Imp(AguiaArt + "Aguia_Voo_" + i + ".png", 20f, SpriteAlignment.Center);
+        Imp(AguiaArt + "Aguia_Mergulho.png", 20f * 64f / 88f, SpriteAlignment.Center);   // smaller source canvas
+        Imp(AguiaArt + "Aguia_Mergulho_Reto.png", 20f * 64f / 88f, SpriteAlignment.Center);
+        Imp(ParqueArt + "Parque_Terra.png", 32f, SpriteAlignment.TopLeft);
+        Imp(ParqueArt + "Parque_Fundo_Dia.png", 1168f / 20f, SpriteAlignment.BottomLeft);
+        Imp(ParqueArt + "Parque_Margem.png", 40f, SpriteAlignment.TopLeft);
+        Imp(ParqueArt + "Parque_ArvoreAlta.png", 574f / 12f, SpriteAlignment.BottomCenter);
+        Imp(LarArt + "Ceu_Dia_SemSol.png", 10f, SpriteAlignment.BottomLeft);
+    }
+
+    static void PatchSonhoNext(string next)
+    {
+        var s = EditorSceneManager.OpenScene(SonhoScene, OpenSceneMode.Single);
+        foreach (var le in s.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<LevelEndTrigger>(true)))
+        {
+            var so = new SerializedObject(le);
+            so.FindProperty("nextSceneName").stringValue = next;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+        EditorSceneManager.MarkSceneDirty(s);
+        EditorSceneManager.SaveScene(s);
+    }
+
+    static ParticleSystem GoldBurst(Ctx c, Transform parent)
+    {
+        var go = new GameObject("Brilhos_Dourados");
+        go.transform.SetParent(parent, false);
+        var ps = go.AddComponent<ParticleSystem>();
+        var main = ps.main;
+        main.playOnAwake = false; main.loop = false; main.duration = 1f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.6f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(1f, 3f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.25f, 0.5f);
+        main.gravityModifier = -0.15f;
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.85f, 0.4f), new Color(1f, 0.95f, 0.7f));
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        var em = ps.emission; em.rateOverTime = 0f; em.SetBursts(new[] { new ParticleSystem.Burst(0f, 45) });
+        var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Circle; sh.radius = 0.6f;
+        var col = ps.colorOverLifetime; col.enabled = true;
+        var g = new Gradient();
+        g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                  new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.6f), new GradientAlphaKey(0f, 1f) });
+        col.color = g;
+        var pr = go.GetComponent<ParticleSystemRenderer>();
+        pr.sharedMaterial = ParticleMat("Brilho", Spr(SonhoArt + "Sonho_Brilho.png"));
+        pr.sortingOrder = 40;
+        return ps;
+    }
+
+    static void SetBigodeJump(Ctx c, float jump)
+    {
+        var so = new SerializedObject(c.bigode.GetComponent<PlayerController2D>());
+        so.FindProperty("jumpForce").floatValue = jump;
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // ---------------------------------------------------------------- DESPERTAR: morning, the trash can, the gift, the park fence
+    static void BuildDespertar()
+    {
+        var c = OpenFromTemplate(DespScene);
+        var bg = new GameObject("Fundo").transform; bg.SetParent(c.level, false);
+        var props = new GameObject("Objetos").transform; props.SetParent(c.level, false);
+        if (c.dog != null) UnityEngine.Object.DestroyImmediate(c.dog);
+
+        float ppu = 1168f / BgHeight, w = 2032f / ppu;
+        Sprite(c, "Amanhecer_A", Spr(DespArt + "Despertar_Fundo_A.png"), 0f, -0.19f * BgHeight, -20, bg);
+        Sprite(c, "Amanhecer_B", Spr(DespArt + "Despertar_Fundo_B.png"), w, -0.175f * BgHeight, -20, bg);
+        float L = 2f * w;
+
+        // the trash can with food (the goddess' gift)
+        float canX = 24f;
+        Sprite(c, "Lixeira", Spr(DespArt + "Despertar_Lixeira.png"), canX, -0.05f, 3, props);
+        var food = new GameObject("Comer_Lixeira");
+        food.transform.SetParent(c.level, false);
+        food.transform.position = new Vector3(canX, 1.2f, 0f);
+        food.AddComponent<BoxCollider2D>().size = new Vector2(3.6f, 2.6f);
+        var fp = food.AddComponent<FoodPowerUp2D>();
+        var burst = GoldBurst(c, food.transform);
+        Narration(c, "Narrador_Comeu", "Esse gosto... me lembra de casa! E esse brilho... igual no sonho! Sinto que posso pular mais alto do que nunca!", canX - 3f, 0f, canX + 3f, 6f);
+        var after = c.narr.transform.Find("Narrador_Comeu").gameObject;
+        after.SetActive(false);
+        var fso = new SerializedObject(fp);
+        fso.FindProperty("boostedJumpForce").floatValue = BoostedJump;
+        fso.FindProperty("sparkles").objectReferenceValue = burst;
+        fso.FindProperty("activateAfterEating").objectReferenceValue = after;
+        fso.ApplyModifiedPropertiesWithoutUndo();
+
+        // the tall park fence: impossible with the normal jump (~3.3), easy with the gift (~5.1)
+        float fenceX = 50f;
+        var fence = Sprite(c, "Grade_Parque", Spr(DespArt + "Despertar_Grade.png"), fenceX, -0.05f, 4, props);
+        float fw = fence.GetComponent<SpriteRenderer>().sprite.bounds.size.x;
+        Solid(c, "Grade_Colisor", fenceX - fw / 2f + 0.3f, 0f, fenceX + fw / 2f - 0.3f, 4.2f, GroundLayer, props);
+        var exit = new GameObject("Saida_Para_Parque");
+        exit.transform.SetParent(c.level, false);
+        exit.transform.position = new Vector3(fenceX + fw / 2f - 1.5f, 6f, 0f);
+        exit.AddComponent<BoxCollider2D>().size = new Vector2(2f, 4f);
+        var ex = new SerializedObject(exit.AddComponent<SceneExitTrigger2D>());
+        ex.FindProperty("nextSceneName").stringValue = "12_Parque";
+        ex.ApplyModifiedPropertiesWithoutUndo();
+
+        Narration(c, "Narrador_Manha", "Amanheceu... a chuva parou e o cachorro foi embora. Ufa!", 0f, 0f, 8f, 6f);
+        Narration(c, "Narrador_Cheiro", "Hm... que cheiro bom! Vem daquela lixeira!", 13f, 0f, 20f, 6f);
+        Narration(c, "Narrador_Grade", "A grade do parque! Alta demais... ou talvez não?", fenceX - fw / 2f - 7f, 0f, fenceX - fw / 2f - 0.5f, 6f);
+
+        SetupCommon(c, new Vector2(4f, 0.02f), Vector2.zero, L, -2.45f, 14.6f,
+                    new Color(1f, 0.9f, 0.86f), 1f, "", "", "", new Vector2(L + 5f, 0f));
+        UnityEngine.Object.DestroyImmediate(c.end);
+        // no walk-in: he wakes up where he is
+        var st = new SerializedObject(c.starter.GetComponent<SceneStarter>());
+        st.FindProperty("playEntrance").boolValue = false;
+        st.ApplyModifiedPropertiesWithoutUndo();
+        var wake = new GameObject("Acordar");
+        wake.transform.SetParent(c.level, false);
+        var wso = new SerializedObject(wake.AddComponent<WakeUpIntro2D>());
+        wso.FindProperty("player").objectReferenceValue = c.bigode.GetComponent<PlayerController2D>();
+        wso.FindProperty("sleepFrame").objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_0.png");
+        var up = wso.FindProperty("standUpFrames"); up.arraySize = 8;
+        for (int i = 0; i < 8; i++) up.GetArrayElementAtIndex(i).objectReferenceValue = Spr(DeitarArt + "Bigode_Deitar_" + (7 - i) + ".png");
+        wso.ApplyModifiedPropertiesWithoutUndo();
+        Finish(c);
+    }
+
+    // ---------------------------------------------------------------- PARQUE: the eagle, the lake, the lily pads
+    static void BuildParque()
+    {
+        var c = OpenFromTemplate(ParqueScene);
+        const float L = 132f;
+        var bg = new GameObject("Fundo").transform; bg.SetParent(c.level, false);
+        var props = new GameObject("Objetos").transform; props.SetParent(c.level, false);
+        if (c.dog != null) UnityEngine.Object.DestroyImmediate(c.dog);
+
+        // park background, alternating mirrored copies so it does not repeat exactly
+        var fundo = Spr(ParqueArt + "Parque_Fundo_Dia.png");
+        float fw = fundo.bounds.size.x;
+        int n = 0;
+        for (float x = -3f; x < L + 3f; x += fw, n++)
+        {
+            var go = Sprite(c, "Parque_Fundo", fundo, n % 2 == 1 ? x + fw : x, -2.2f, -20, bg);
+            go.GetComponent<SpriteRenderer>().flipX = n % 2 == 1;
+        }
+
+        // the lake: one long stretch in three parts
+        float lakeL = 30f, lakeR = 88f;
+        var margem = Spr(ParqueArt + "Parque_Margem.png");
+        var agua = Spr(ParqueArt + "Parque_Agua.png");
+        for (float x = lakeL - 1f; x < lakeR + 1f; x += agua.bounds.size.x - 0.05f) Sprite(c, "Agua", agua, x, 0.15f, -6, props);
+        var water = Solid(c, "Agua_Morte", lakeL, -4f, lakeR, -0.9f, 0, props);
+        water.isTrigger = true;
+        water.gameObject.AddComponent<KillZone2D>();
+
+        var vit = Spr(ParqueArt + "Parque_Vitoria.png");
+        var vitAf = Spr(ParqueArt + "Parque_Vitoria_Afundando.png");
+        // (x, sinks, drift range): part 1 still, part 2 sinking, part 3 drifting
+        var pads = new[] {
+            (33.5f, false, 0f), (38.5f, false, 0f), (43.5f, false, 0f),
+            (49f, true, 0f), (54f, true, 0f), (59f, true, 0f),
+            (65.5f, false, 1.6f), (71.5f, true, 1.2f), (77.5f, false, 1.8f), (83.5f, true, 0f) };
+        int k = 0;
+        foreach (var (x, sinks, drift) in pads)
+        {
+            var go = Sprite(c, "Vitoria_" + (k++), vit, x, 0.05f, -4, props);
+            go.layer = GroundLayer;
+            var b = go.AddComponent<BoxCollider2D>();
+            b.size = new Vector2(2.9f, 0.3f); b.offset = new Vector2(0f, -0.15f);
+            var rb = go.AddComponent<Rigidbody2D>(); rb.bodyType = RigidbodyType2D.Kinematic;
+            var sp = new SerializedObject(go.AddComponent<SinkingPlatform2D>());
+            sp.FindProperty("sinks").boolValue = sinks;
+            sp.FindProperty("sinkAfter").floatValue = 0.9f;
+            sp.FindProperty("moveRange").floatValue = drift;
+            sp.FindProperty("moveSpeed").floatValue = 1.1f;
+            sp.FindProperty("floatingSprite").objectReferenceValue = vit;
+            sp.FindProperty("sinkingSprite").objectReferenceValue = vitAf;
+            sp.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // tall trees: the canopy blocks the dive, the low branch is a platform. Few and spaced on purpose.
+        var arvore = Spr(ParqueArt + "Parque_ArvoreAlta.png");
+        foreach (float x in new[] { 12f, 23f, 96f, 110f, 122f })
+        {
+            Sprite(c, "Arvore_Abrigo", arvore, x, -0.05f, -2, props);
+            OneWay(c, props, "Copa", x - 3f, x + 3.5f, 9.2f);
+            OneWay(c, props, "Galho", x - 3.3f, x - 1.2f, 4.6f);
+        }
+        var arbustos = Spr(ParqueArt + "Parque_Arbustos.png");
+        foreach (float x in new[] { 5f, 18f, 103f, 116f }) Sprite(c, "Arbustos", arbustos, x, -0.05f, -3, props, 0.8f);
+        var banco = Spr(ParqueArt + "Parque_Banco.png");
+        Sprite(c, "Banco", banco, 28f, -0.05f, -3, props);
+        Sprite(c, "Banco", banco, 92f, -0.05f, -3, props);
+
+        // the eagle: bigger, faster, aims ahead
+        var eagle = new GameObject("Aguia");
+        eagle.transform.SetParent(c.level, false);
+        eagle.transform.position = new Vector3(10f, 12f, 0f);
+        var esr = eagle.AddComponent<SpriteRenderer>();
+        esr.sprite = Spr(AguiaArt + "Aguia_Voo_0.png"); esr.sortingOrder = 30; esr.sharedMaterial = SpriteLitMaterial();
+        var eso = new SerializedObject(eagle.AddComponent<EagleDiver2D>());
+        var ff = eso.FindProperty("flyFrames"); ff.arraySize = 9;
+        for (int i = 0; i < 9; i++) ff.GetArrayElementAtIndex(i).objectReferenceValue = Spr(AguiaArt + "Aguia_Voo_" + i + ".png");
+        eso.FindProperty("diveSprite").objectReferenceValue = Spr(AguiaArt + "Aguia_Mergulho.png");
+        eso.FindProperty("player").objectReferenceValue = c.bigode.transform;
+        eso.FindProperty("timeBetweenDives").vector2Value = new Vector2(2.2f, 3.6f);
+        eso.FindProperty("telegraphTime").floatValue = 0.45f;
+        eso.FindProperty("diveSpeed").floatValue = 20f;
+        eso.FindProperty("leadTime").floatValue = 0.3f;
+        eso.FindProperty("catchRadius").floatValue = 0.9f;
+        eso.FindProperty("patrolHeight").floatValue = 6f;
+        eso.ApplyModifiedPropertiesWithoutUndo();
+
+        var exit = new GameObject("Saida_Para_Lar");
+        exit.transform.SetParent(c.level, false);
+        exit.transform.position = new Vector3(L - 1.5f, 2f, 0f);
+        exit.AddComponent<BoxCollider2D>().size = new Vector2(1.5f, 6f);
+        var ex = new SerializedObject(exit.AddComponent<SceneExitTrigger2D>());
+        ex.FindProperty("nextSceneName").stringValue = "13_Lar";
+        ex.ApplyModifiedPropertiesWithoutUndo();
+
+        Narration(c, "Narrador_Parque", "Um parque! Que lindo... Espera, tem alguma coisa voando lá no alto!", 0f, 0f, 8f, 6f);
+        Narration(c, "Narrador_Aguia", "Uma águia! Quando ela parar no ar, sai do lugar! E embaixo das árvores ela não pega a gente!", 9f, 0f, 17f, 6f);
+        Narration(c, "Narrador_Lago", "O lago! Pula nas folhas gigantes e não fica parado: algumas afundam!", 26f, 0f, 31f, 6f);
+        Narration(c, "Narrador_Mexe", "Essas folhas estão se mexendo! Calma, espera a hora certa...", 61f, 0f, 65f, 6f);
+        Narration(c, "Narrador_Saida", "A saída do parque! Daqui eu sei o caminho de casa!", 124f, 0f, 130f, 6f);
+
+        SetupCommon(c, new Vector2(3f, 0.02f), new Vector2(-3f, 0f), L, -2.2f, 15.8f,
+                    new Color(1f, 0.98f, 0.94f), 1f, "", "", "", new Vector2(L + 5f, 0f));
+        UnityEngine.Object.DestroyImmediate(c.end);
+        var chao = c.level.Find("Chao");
+        if (chao != null) UnityEngine.Object.DestroyImmediate(chao.gameObject);
+        Solid(c, "Chao_Esquerda", -2f, -2f, lakeL, 0f);
+        Solid(c, "Chao_Direita", lakeR, -2f, L + 2f, 0f);
+        SetBigodeJump(c, BoostedJump);   // keeps the goddess' gift
+        Finish(c);
+    }
+
+    static void OneWay(Ctx c, Transform parent, string name, float xMin, float xMax, float top)
+    {
+        var go = new GameObject(name) { layer = GroundLayer };
+        go.transform.SetParent(parent, false);
+        go.transform.position = new Vector3((xMin + xMax) / 2f, top - 0.12f, 0f);
+        var b = go.AddComponent<BoxCollider2D>();
+        b.size = new Vector2(xMax - xMin, 0.24f);
+        b.usedByEffector = true;
+        var e = go.AddComponent<PlatformEffector2D>();
+        e.useOneWay = true; e.surfaceArc = 160f;
+    }
+
     static void BuildAll()
     {
         ImportArt();
@@ -262,8 +682,34 @@ public static class BecoBuilder
         return s != null && new SerializedObject(s).FindProperty("playEntrance").boolValue;
     }
 
+    static VolumeProfile DayProfile()
+    {
+        const string path = "Assets/Settings/Dia.asset";
+        var prof = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+        if (prof == null)
+        {
+            AssetDatabase.CopyAsset("Assets/Settings/SampleSceneProfile.asset", path);
+            prof = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+        }
+        if (prof.TryGet<Bloom>(out var bloom))
+        {
+            bloom.threshold.Override(1.05f);   // only real highlights glow (sun, lamps)
+            bloom.intensity.Override(0.35f);
+            bloom.tint.Override(Color.white);  // no pink cast in daylight
+        }
+        EditorUtility.SetDirty(prof);
+        return prof;
+    }
+
+    static void UseDayLook(Ctx c)
+    {
+        var vol = c.scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Volume>(true)).FirstOrDefault();
+        if (vol != null) vol.sharedProfile = DayProfile();
+    }
+
     static void Finish(Ctx c)
     {
+        if (c.scene.path == LarScene || c.scene.path == DespScene || c.scene.path == ParqueScene) UseDayLook(c);
         if (c.lightTemplate != null) UnityEngine.Object.DestroyImmediate(c.lightTemplate.gameObject);
         if (c.narrTemplate != null) UnityEngine.Object.DestroyImmediate(c.narrTemplate.gameObject);
         EditorSceneManager.MarkSceneDirty(c.scene);
@@ -543,7 +989,7 @@ public static class BecoBuilder
 
         SetupCommon(c, new Vector2(10.2f, sill + 0.02f), new Vector2(-2.7f, 0f), L, -2.45f, 14.6f,
                     new Color(0.6f, 0.68f, 0.95f), 0.78f,
-                    "Pressione E para descansar", "", "Sonho", new Vector2(L - 2.5f, 1f));
+                    "Pressione E para descansar", "", "10_Sonho", new Vector2(L - 2.5f, 1f));
 
         // ---------- after the fence gap: Bigode lies down and sleeps, then the dream starts
         UnityEngine.Object.DestroyImmediate(c.end); // replaced by the sleep cutscene
@@ -563,7 +1009,7 @@ public static class BecoBuilder
         sl.GetArrayElementAtIndex(0).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_0.png");
         sl.GetArrayElementAtIndex(1).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_1.png");
         cso.FindProperty("zSprite").objectReferenceValue = Spr(DeitarArt + "Sono_Z.png");
-        cso.FindProperty("nextSceneName").stringValue = "Sonho";
+        cso.FindProperty("nextSceneName").stringValue = "10_Sonho";
         cso.ApplyModifiedPropertiesWithoutUndo();
 
         // ---------- rain (follows the camera, simulated in world space)
@@ -653,7 +1099,7 @@ public static class BecoBuilder
 
         SetupCommon(c, new Vector2(4f, 0.02f), new Vector2(-3f, 0f), L, -3.4f, 14.4f,
                     new Color(0.85f, 0.75f, 1f), 0.95f,
-                    "Pressione E para acordar", "", "Menu", new Vector2(54.5f, 3.7f));
+                    "Pressione E para acordar", "", "11_Despertar", new Vector2(54.5f, 3.7f));
         Finish(c);
     }
 
@@ -673,11 +1119,12 @@ public static class BecoBuilder
     static void AddToBuildSettings()
     {
         var list = EditorBuildSettings.scenes.ToList();
-        string[] mine = { BecoScene, Beco2Scene, EscScene, SonhoScene };
+        string[] mine = { BecoScene, Beco2Scene, EscScene, SonhoScene, DespScene, ParqueScene, LarScene };
         list.RemoveAll(s => mine.Contains(s.path));
         int i = list.FindIndex(s => s.path == Template);
         i = i < 0 ? list.Count : i + 1;
-        foreach (var path in mine) list.Insert(i++, new EditorBuildSettingsScene(path, true));
+        foreach (var path in mine)
+            if (File.Exists(path)) list.Insert(i++, new EditorBuildSettingsScene(path, true));
         EditorBuildSettings.scenes = list.ToArray();
     }
 
@@ -746,7 +1193,7 @@ public static class BecoBuilder
         exit.transform.position = new Vector3(128f, F + 7.5f, 0f);
         exit.AddComponent<BoxCollider2D>().size = new Vector2(2f, 3f);
         var ex = new SerializedObject(exit.AddComponent<SceneExitTrigger2D>());
-        ex.FindProperty("nextSceneName").stringValue = "Beco2";
+        ex.FindProperty("nextSceneName").stringValue = "08_Beco2";
         ex.ApplyModifiedPropertiesWithoutUndo();
 
         var template = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<NarratorTrigger>(true)).FirstOrDefault();
@@ -884,7 +1331,7 @@ public static class BecoBuilder
         exit.transform.position = new Vector3(fenceX + 0.2f, 0.8f, 0f);
         exit.AddComponent<BoxCollider2D>().size = new Vector2(0.8f, 1.6f);
         var ex = new SerializedObject(exit.AddComponent<SceneExitTrigger2D>());
-        ex.FindProperty("nextSceneName").stringValue = "Esconderijo";
+        ex.FindProperty("nextSceneName").stringValue = "09_Esconderijo";
         ex.FindProperty("fadeDuration").floatValue = 1.2f;
         ex.ApplyModifiedPropertiesWithoutUndo();
 
@@ -971,7 +1418,7 @@ public static class BecoBuilder
         sl.GetArrayElementAtIndex(0).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_0.png");
         sl.GetArrayElementAtIndex(1).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_1.png");
         cso.FindProperty("zSprite").objectReferenceValue = Spr(DeitarArt + "Sono_Z.png");
-        cso.FindProperty("nextSceneName").stringValue = "Sonho";
+        cso.FindProperty("nextSceneName").stringValue = "10_Sonho";
         cso.FindProperty("sleepSeconds").floatValue = 4.5f;
         cso.ApplyModifiedPropertiesWithoutUndo();
 
@@ -996,6 +1443,8 @@ public static class BecoBuilder
         cam.transform.position = pos;
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = Color.black;
+        var camData = go.AddComponent<UniversalAdditionalCameraData>();
+        camData.renderPostProcessing = true;
         var rt = new RenderTexture(w, h, 24);
         cam.targetTexture = rt;
         // move the rain with the shot camera

@@ -95,6 +95,6 @@ MonoBehaviour:
   promptMessage: Pressione E para interagir
   endImage: {fileID: 0}
   endMessage: 
-  nextSceneName: LaboratorioCorredor
+  nextSceneName: 04_Lab_Corredor
   delayBeforeNextScene: 2
   endSound: {fileID: 0}
