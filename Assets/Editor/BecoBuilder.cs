@@ -173,9 +173,9 @@ public static class BecoBuilder
         var fundo = Spr(LarArt + "Lar_FundoSemLua.png");
         float fw = fundo.bounds.size.x;
         int n = 0;
-        for (float x = -2f; x < L + 2f; x += fw, n++)
+        for (float x = -2.44f; x < L + 2f; x += fw - 0.04f, n++)
         {
-            var go = Sprite(c, "Bairro_Fundo", fundo, n % 2 == 1 ? x + fw : x, -4.86f, -20, bg);
+            var go = Sprite(c, "Bairro_Fundo", fundo, n % 2 == 1 ? x + fw - 0.04f : x, -0.14f, -20, bg);   // height chosen by Giuliana
             go.GetComponent<SpriteRenderer>().flipX = n % 2 == 1;
         }
 
@@ -389,6 +389,7 @@ public static class BecoBuilder
             Sprite(c, "Parque_Arvore_Atras", Spr(ParqueArt + "Parque_ArvoreAlta.png"), tx, -0.05f, 2, props, 0.9f);
         Sprite(c, "Parque_Arbustos_Atras", Spr(ParqueArt + "Parque_Arbustos.png"), fenceX + 8f, -0.05f, 3, props, 0.8f);
         float fw = fence.GetComponent<SpriteRenderer>().sprite.bounds.size.x;
+        Sprite(c, "Grade_Parque (1)", Spr(DespArt + "Despertar_Grade.png"), 59.55f, -0.04f, 4, props);   // second section, added by Giuliana
         Solid(c, "Grade_Colisor", fenceX - fw / 2f + 0.3f, 0f, fenceX + fw / 2f - 0.3f, 4.2f, GroundLayer, props);
         var exit = new GameObject("Saida_Para_Parque");
         exit.transform.SetParent(c.level, false);
@@ -565,6 +566,23 @@ public static class BecoBuilder
         b.usedByEffector = true;
         var e = go.AddComponent<PlatformEffector2D>();
         e.useOneWay = true; e.surfaceArc = 160f;
+    }
+
+    public static void BatchShotLar()
+    {
+        try
+        {
+            string shots = Environment.GetEnvironmentVariable("SHOT_DIR");
+            Directory.CreateDirectory(shots);
+            EditorSceneManager.OpenScene(LarScene, OpenSceneMode.Single);
+            Shot(shots, "_aquecimento.png", new Vector3(48f, 7f, -10f), 8f);
+            Shot(shots, "lar_casa.png", new Vector3(48f, 7f, -10f), 8f);
+            Shot(shots, "lar_rua.png", new Vector3(16f, 7f, -10f), 8f);
+            EditorSceneManager.OpenScene(DespScene, OpenSceneMode.Single);
+            Shot(shots, "desp_fim.png", new Vector3(54f, 6f, -10f), 8f);
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
     }
 
     static void BuildAll()
