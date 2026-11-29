@@ -26,6 +26,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Lab_Corredor_Perseg.unity
     guid: ea1af9645f835e9439505239c7142245
+  - enabled: 1
+    path: Assets/Scenes/Beco.unity
+    guid: d9238f7550cff2c439ceea673f170448
+  - enabled: 1
+    path: Assets/Scenes/Sonho.unity
+    guid: c02eb267bc9d57b439af633a7be0f03a
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
