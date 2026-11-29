@@ -141,17 +141,18 @@ public static class BecoBuilder
     const string LarArt = "Assets/Art/Cenarios/Lar/";
     const string LarScene = "Assets/Scenes/13_Lar.unity";
     const float LarPpu = 40f;
+    const float CasaPpu = 65f;      // day house (922x814 px) -> about 12.5 units tall
 
     static void ImportLarArt()
     {
         AssetDatabase.Refresh();
         Imp(LarArt + "Lar_FundoSemLua.png", 951f / 23f, SpriteAlignment.BottomLeft);
-        Imp(LarArt + "Lar_Casa.png", LarPpu, SpriteAlignment.BottomLeft);
+        Imp(LarArt + "Lar_Casa.png", CasaPpu, SpriteAlignment.BottomLeft);
         Imp(LarArt + "Lar_Calcada.png", LarPpu, SpriteAlignment.TopLeft);
         Imp(LarArt + "Lar_Rua.png", LarPpu, SpriteAlignment.TopLeft);
         Imp(LarArt + "Lar_Quintal_Chao.png", LarPpu, SpriteAlignment.TopLeft);
-        Imp(LarArt + "Lar_Arvore.png", 523f / 13f, SpriteAlignment.BottomCenter);
-        Imp(LarArt + "Lar_Poste.png", 517f / 9.5f, SpriteAlignment.BottomCenter);
+        Imp(LarArt + "Lar_Arvore.png", 969f / 12f, SpriteAlignment.BottomCenter);
+        Imp(LarArt + "Lar_Poste.png", 517f / 5.5f, SpriteAlignment.BottomCenter);
         Imp(LarArt + "Lar_Cerca2.png", 420f / 2.4f, SpriteAlignment.BottomCenter);
         Imp(LarArt + "Lar_Caixa.png", 815f / 1.6f, SpriteAlignment.BottomCenter);
         Imp(LarArt + "Ceu_Dia.png", 10f, SpriteAlignment.BottomLeft);
@@ -174,7 +175,7 @@ public static class BecoBuilder
         int n = 0;
         for (float x = -2f; x < L + 2f; x += fw, n++)
         {
-            var go = Sprite(c, "Bairro_Fundo", fundo, n % 2 == 1 ? x + fw : x, -6f, -20, bg);
+            var go = Sprite(c, "Bairro_Fundo", fundo, n % 2 == 1 ? x + fw : x, -4.86f, -20, bg);
             go.GetComponent<SpriteRenderer>().flipX = n % 2 == 1;
         }
 
@@ -200,18 +201,18 @@ public static class BecoBuilder
         float houseX = 42f;
         var casa = Spr(LarArt + "Lar_Casa.png");
         Sprite(c, "Casa_do_Bigode", casa, houseX, -0.05f, -10, props);
-        Vector2 H(float px, float pyFromTop) => new Vector2(houseX + px / LarPpu, -0.05f + (499f - pyFromTop) / LarPpu);
+        Vector2 H(float px, float pyFromTop) => new Vector2(houseX + px / CasaPpu, -0.05f + (814f - pyFromTop) / CasaPpu);
         // porch roof (flat top) and window sill: one-way platforms
-        var roofL = H(219f, 274f); var roofR = H(354f, 274f);
+        var roofL = H(400f, 440f); var roofR = H(550f, 440f);
         OneWay(c, props, "Telhadinho", roofL.x, roofR.x, roofL.y);
-        var sillL = H(234f, 249f); var sillR = H(339f, 249f);
+        var sillL = H(388f, 396f); var sillR = H(560f, 396f);
         OneWay(c, props, "Janela_Parapeito", sillL.x, sillR.x, sillL.y);
         // crate next to the door to reach the porch roof
         var crate = Sprite(c, "Caixa", Spr(LarArt + "Lar_Caixa.png"), roofL.x - 1.3f, 0f, 3, props);
         ColliderOnSprite(crate, 0.95f, 0.95f);
 
         // ending at the window
-        var win = H(286f, 220f);
+        var win = H(475f, 330f);
         c.end.transform.position = new Vector3(win.x, win.y + 0.5f, 0f);
 
         Narration(c, "Narrador_Rua", "Espera... esse cheiro de grama molhada... Essa rua... eu lembro dela!", 1f, 0f, 9f, 6f);
@@ -227,6 +228,7 @@ public static class BecoBuilder
                     "00_Menu", new Vector2(win.x, win.y + 0.5f));
         var le = new SerializedObject(c.end.GetComponentInChildren<LevelEndTrigger>());
         le.FindProperty("delayBeforeNextScene").floatValue = 6f;
+        SetBigodeJump(c, BoostedJump);
         le.ApplyModifiedPropertiesWithoutUndo();
         Finish(c);
     }
@@ -296,6 +298,8 @@ public static class BecoBuilder
         Imp(ParqueArt + "Parque_Fundo_Dia.png", 1168f / 20f, SpriteAlignment.BottomLeft);
         Imp(ParqueArt + "Parque_Margem.png", 40f, SpriteAlignment.TopLeft);
         Imp(ParqueArt + "Parque_ArvoreAlta.png", 574f / 12f, SpriteAlignment.BottomCenter);
+        Imp(ParqueArt + "Parque_Tronco.png", 32f, SpriteAlignment.Center);
+        Imp(LarArt + "Lar_Poste.png", 517f / 5.5f, SpriteAlignment.BottomCenter);
         Imp(LarArt + "Ceu_Dia_SemSol.png", 10f, SpriteAlignment.BottomLeft);
     }
 
@@ -355,7 +359,8 @@ public static class BecoBuilder
 
         float ppu = 1168f / BgHeight, w = 2032f / ppu;
         Sprite(c, "Amanhecer_A", Spr(DespArt + "Despertar_Fundo_A.png"), 0f, -0.19f * BgHeight, -20, bg);
-        Sprite(c, "Amanhecer_B", Spr(DespArt + "Despertar_Fundo_B.png"), w, -0.175f * BgHeight, -20, bg);
+        var mirror = Sprite(c, "Amanhecer_A_espelho", Spr(DespArt + "Despertar_Fundo_A.png"), 2f * w, -0.19f * BgHeight, -20, bg);
+        mirror.GetComponent<SpriteRenderer>().flipX = true;
         float L = 2f * w;
 
         // the trash can with food (the goddess' gift)
@@ -379,6 +384,10 @@ public static class BecoBuilder
         // the tall park fence: impossible with the normal jump (~3.3), easy with the gift (~5.1)
         float fenceX = 50f;
         var fence = Sprite(c, "Grade_Parque", Spr(DespArt + "Despertar_Grade.png"), fenceX, -0.05f, 4, props);
+        // the park behind the fence, so it reads as the park entrance
+        foreach (float tx in new[] { fenceX - 3.5f, fenceX + 1f, fenceX + 5.5f, fenceX + 10f })
+            Sprite(c, "Parque_Arvore_Atras", Spr(ParqueArt + "Parque_ArvoreAlta.png"), tx, -0.05f, 2, props, 0.9f);
+        Sprite(c, "Parque_Arbustos_Atras", Spr(ParqueArt + "Parque_Arbustos.png"), fenceX + 8f, -0.05f, 3, props, 0.8f);
         float fw = fence.GetComponent<SpriteRenderer>().sprite.bounds.size.x;
         Solid(c, "Grade_Colisor", fenceX - fw / 2f + 0.3f, 0f, fenceX + fw / 2f - 0.3f, 4.2f, GroundLayer, props);
         var exit = new GameObject("Saida_Para_Parque");
@@ -475,8 +484,32 @@ public static class BecoBuilder
         var arbustos = Spr(ParqueArt + "Parque_Arbustos.png");
         foreach (float x in new[] { 5f, 18f, 103f, 116f }) Sprite(c, "Arbustos", arbustos, x, -0.05f, -3, props, 0.8f);
         var banco = Spr(ParqueArt + "Parque_Banco.png");
-        Sprite(c, "Banco", banco, 28f, -0.05f, -3, props);
-        Sprite(c, "Banco", banco, 92f, -0.05f, -3, props);
+        foreach (float bx in new[] { 6f, 17f, 28f, 92f, 101f, 116f })
+        {
+            Sprite(c, "Banco", banco, bx, -0.05f, -3, props);
+            OneWay(c, props, "Banco_Assento", bx - 1.1f, bx + 1.1f, 1.2f);
+        }
+        var poste = Spr(LarArt + "Lar_Poste.png");
+        foreach (float px in new[] { 19.5f, 103.5f, 118.5f })
+        {
+            Sprite(c, "Poste", poste, px, -0.05f, -3, props);
+            OneWay(c, props, "Poste_Topo", px - 0.6f, px + 0.6f, 5.4f);
+        }
+        // floating logs between the lily pads (more ways across)
+        var tronco = Spr(ParqueArt + "Parque_Tronco.png");
+        foreach (var (lx, range) in new[] { (46.2f, 0.8f), (51.5f, 1f), (56.5f, 1f), (68.5f, 1.4f), (74.5f, 1.2f), (80.5f, 1f) })
+        {
+            var go = Sprite(c, "Tronco", tronco, lx, 0.0f, -4, props);
+            go.layer = GroundLayer;
+            var b = go.AddComponent<BoxCollider2D>();
+            b.size = new Vector2(2.8f, 0.3f); b.offset = new Vector2(0f, 0.18f);
+            var rb = go.AddComponent<Rigidbody2D>(); rb.bodyType = RigidbodyType2D.Kinematic;
+            var sp = new SerializedObject(go.AddComponent<SinkingPlatform2D>());
+            sp.FindProperty("sinks").boolValue = false;
+            sp.FindProperty("moveRange").floatValue = range;
+            sp.FindProperty("moveSpeed").floatValue = 0.8f;
+            sp.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         // the eagle: bigger, faster, aims ahead
         var eagle = new GameObject("Aguia");
