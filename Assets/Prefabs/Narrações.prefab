@@ -389,7 +389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Ali! Na sua esquerda! Um pequeno rato parecia aguardar por Bigodes
+  narration: "Ali! \xC0 sua esquerda! Um pequeno rato parecia aguardar por Bigodes."
   letterDelay: 0.04
   punctuationPause: 0.3
   voiceSource: {fileID: 6033261546466646641}

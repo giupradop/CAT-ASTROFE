@@ -129,11 +129,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 798127424705125861, guid: 51ad49f82fac66d4688dc9ff8fdf3c70, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 108.79
+      value: 111.16
       objectReference: {fileID: 0}
     - target: {fileID: 798127424705125861, guid: 51ad49f82fac66d4688dc9ff8fdf3c70, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.5643525
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 798127424705125861, guid: 51ad49f82fac66d4688dc9ff8fdf3c70, type: 3}
       propertyPath: m_LocalPosition.z
@@ -430,6 +430,7 @@ GameObject:
   - component: {fileID: 267177017}
   - component: {fileID: 267177016}
   - component: {fileID: 267177018}
+  - component: {fileID: 267177019}
   m_Layer: 6
   m_Name: Lab_Plataforma_Meio_0
   m_TagString: Untagged
@@ -543,7 +544,7 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0.28342628, y: 0.14644}
@@ -558,6 +559,25 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 16.22138, y: 0.87368697}
   m_EdgeRadius: 0
+--- !u!251 &267177019
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267177015}
+  m_Enabled: 1
+  m_UseColliderMask: 1
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!82 &280073470 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 3242010750466904176, guid: b5ea7f2f95da07c49bedd732d621d3d4, type: 3}
@@ -1563,7 +1583,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 30.782785, y: 4.765476, z: -30}
+  m_LocalPosition: {x: 29.138592, y: 4.765476, z: -30}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2958,7 +2978,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Bigodes... Voc\xEA \xE9 incrivel!"
+  narration: "Bigodes... Voc\xEA \xE9 incr\xEDvel!"
   letterDelay: 0.04
   punctuationPause: 0.3
   voiceSource: {fileID: 699248840}
@@ -4329,7 +4349,7 @@ PrefabInstance:
       objectReference: {fileID: 1026676454}
     - target: {fileID: 6674477769158732166, guid: 2d56bd69f60344a4a86bac77dc0c88f6, type: 3}
       propertyPath: nextSceneName
-      value: Lab_Corredor_Stealth
+      value: Beco
       objectReference: {fileID: 0}
     - target: {fileID: 6674477769158732166, guid: 2d56bd69f60344a4a86bac77dc0c88f6, type: 3}
       propertyPath: delayBeforeNextScene
@@ -5147,7 +5167,7 @@ PrefabInstance:
       objectReference: {fileID: 1141519715}
     - target: {fileID: 6674477769158732166, guid: 2d56bd69f60344a4a86bac77dc0c88f6, type: 3}
       propertyPath: nextSceneName
-      value: Lab_Corredor_Stealth
+      value: Beco
       objectReference: {fileID: 0}
     - target: {fileID: 6674477769158732166, guid: 2d56bd69f60344a4a86bac77dc0c88f6, type: 3}
       propertyPath: delayBeforeNextScene
@@ -5572,6 +5592,10 @@ PrefabInstance:
     - target: {fileID: 6569479650787439607, guid: 1d397e6d1e1e0534a88cf53efe0e28e7, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8571964551884338231, guid: 1d397e6d1e1e0534a88cf53efe0e28e7, type: 3}
+      propertyPath: onDuration
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8721854782509105948, guid: 1d397e6d1e1e0534a88cf53efe0e28e7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6414,7 +6438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Mas oque?! Acido?! Bigodes n\xE3o toque nisso!"
+  narration: "Mas o qu\xEA?! \xC1cido?! Bigodes, n\xE3o toque nisso!"
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 699248840}
@@ -7541,6 +7565,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8571964551884338231, guid: 1d397e6d1e1e0534a88cf53efe0e28e7, type: 3}
+      propertyPath: onDuration
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8721854782509105948, guid: 1d397e6d1e1e0534a88cf53efe0e28e7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 67.41
@@ -7708,7 +7736,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: MAIS UM!?
+  narration: MAIS UM?!
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 310719717}
@@ -7821,7 +7849,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: LASERS!? Bigodes tome muito cuidado!
+  narration: LASERS?! Bigodes, tome muito cuidado!
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 310719717}
@@ -8844,7 +8872,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Cuidado com a camera! N\xE3o queremos que ela nos veja! Rapido, embaixo da mesa!"
+  narration: "Cuidado com a c\xE2mera! N\xE3o queremos que ela nos veja! R\xE1pido, embaixo da mesa!"
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 310719717}
@@ -9005,6 +9033,7 @@ GameObject:
   - component: {fileID: 2009115130}
   - component: {fileID: 2009115129}
   - component: {fileID: 2009115131}
+  - component: {fileID: 2009115132}
   m_Layer: 6
   m_Name: Lab_Plataforma_Meio_0
   m_TagString: Untagged
@@ -9058,7 +9087,7 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0.28342628, y: 0.14644}
@@ -9759,6 +9788,25 @@ MonoBehaviour:
     - rid: 3862493716998520986
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
+--- !u!251 &2009115132
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009115127}
+  m_Enabled: 1
+  m_UseColliderMask: 1
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1001 &2035101531
 PrefabInstance:
   m_ObjectHideFlags: 0

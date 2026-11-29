@@ -2445,7 +2445,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Ali! Na sua esquerda! Nosso fugitivo!
+  narration: "Ali! \xC0 sua esquerda! Nosso fugitivo!"
   letterDelay: 0.04
   punctuationPause: 0.3
   voiceSource: {fileID: 2072518882}
@@ -7529,7 +7529,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Oh n\xE3o! Pulamos a cerca! Como vamos voltar agora?!"
+  narration: "Oh, n\xE3o! Pulamos a cerca! Como vamos voltar agora?!"
   letterDelay: 0.04
   punctuationPause: 0.3
   voiceSource: {fileID: 1796609578}
@@ -8345,7 +8345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Opa! Ele passou da cerca, melhor voltarmos.
+  narration: "Opa! Ele passou da cerca. Melhor voltarmos."
   letterDelay: 0.04
   punctuationPause: 0.15
   voiceSource: {fileID: 2072518882}

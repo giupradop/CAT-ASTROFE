@@ -25792,7 +25792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Meu Deus! Bigodes?! Oque aconteceu?! Onde estamos?!
+  narration: "Meu Deus! Bigodes?! O que aconteceu?! Onde estamos?!"
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 285321740}
@@ -26231,7 +26231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Ali est\xE1 a saida! Que maravilha!"
+  narration: "Ali est\xE1 a sa\xEDda! Que maravilha!"
   letterDelay: 0.04
   punctuationPause: 0.2
   voiceSource: {fileID: 285321740}

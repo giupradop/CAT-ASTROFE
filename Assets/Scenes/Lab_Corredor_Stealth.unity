@@ -487,7 +487,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Perfeito! Vamos pegar cobertura nos moveis!
+  narration: "Perfeito! Vamos usar os m\xF3veis como cobertura!"
   letterDelay: 0.03
   punctuationPause: 0.3
   voiceSource: {fileID: 467389208}
@@ -4145,7 +4145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Oh n\xE3o! Estamos sem cobertura!"
+  narration: "Oh, n\xE3o! Estamos sem cobertura!"
   letterDelay: 0.03
   punctuationPause: 0.3
   voiceSource: {fileID: 467389208}
@@ -4381,7 +4381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Se esconda atr\xE1s daqueles cilindros!"
+  narration: "Esconda-se atr\xE1s daqueles cilindros!"
   letterDelay: 0.04
   punctuationPause: 0.3
   voiceSource: {fileID: 902910615}
@@ -4494,7 +4494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Genial Bigodes! Vamos dar o fora daqui!
+  narration: "Genial, Bigodes! Vamos dar o fora daqui!"
   letterDelay: 0.03
   punctuationPause: 0.3
   voiceSource: {fileID: 467389208}
@@ -11511,7 +11511,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Cuidado com as camer\xE2s Bigodes! Essa sala est\xE1 cheia delas!"
+  narration: "Cuidado com as c\xE2meras, Bigodes! Esta sala est\xE1 cheia delas!"
   letterDelay: 0.03
   punctuationPause: 0.3
   voiceSource: {fileID: 467389208}

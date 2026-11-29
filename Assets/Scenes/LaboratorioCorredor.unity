@@ -1017,7 +1017,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Bigodes... Voc\xEA \xE9 incrivel!"
+  narration: "Bigodes... Voc\xEA \xE9 incr\xEDvel!"
   letterDelay: 0.04
   punctuationPause: 0.3
   voiceSource: {fileID: 699248840}
@@ -3537,7 +3537,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Mas oque?! Acido?! Bigodes n\xE3o toque nisso!"
+  narration: "Mas o qu\xEA?! \xC1cido?! Bigodes, n\xE3o toque nisso!"
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 699248840}
@@ -3983,7 +3983,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: MAIS UM!?
+  narration: "MAIS UM?!"
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 310719717}
@@ -4096,7 +4096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: LASERS!? Bigodes tome muito cuidado!
+  narration: "LASERS?! Bigodes, tome muito cuidado!"
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 310719717}
@@ -5020,7 +5020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Cuidado com a camera! Rapido, para de baixo da mesa!
+  narration: "Cuidado com a c\xE2mera! R\xE1pido, para debaixo da mesa!"
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 310719717}

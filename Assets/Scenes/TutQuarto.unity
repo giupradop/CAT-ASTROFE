@@ -8964,7 +8964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Bigodes havia acabado de acordar atraido por chiados vindos da janela do quarto...
+  narration: "Bigodes havia acabado de acordar, atra\xEDdo por chiados vindos da janela do quarto..."
   letterDelay: 0.04
   punctuationPause: 0.3
   voiceSource: {fileID: 1086816478}

@@ -20,6 +20,10 @@ public static class BecoBuilder
     const string SonhoScene = "Assets/Scenes/Sonho.unity";
     const string BecoArt = "Assets/Art/Cenarios/Beco/";
     const string SonhoArt = "Assets/Art/Cenarios/Sonho/";
+    const string DeitarArt = "Assets/Art/Bigode/Deitar/";
+    const string EscArt = "Assets/Art/Cenarios/Esconderijo/";
+    const string Beco2Scene = "Assets/Scenes/Beco2.unity";
+    const string EscScene = "Assets/Scenes/Esconderijo.unity";
     const int GroundLayer = 6;
     const int EnemyLayer = 8;
     const float BgHeight = 18f;
@@ -57,11 +61,65 @@ public static class BecoBuilder
         catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
     }
 
+    // Adds only the sidewalk under the lab window to the Beco scene that is open now (no rebuild).
+    [MenuItem("BIGODE/Adicionar chao embaixo da janela (Beco)")]
+    public static void AddLabFloorToOpenScene()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (scene.name != "Beco")
+        {
+            EditorUtility.DisplayDialog("Chao da janela", "Abra a cena Beco primeiro.", "OK");
+            return;
+        }
+        Imp(BecoArt + "Beco_ChaoLab.png", 1168f / BgHeight, SpriteAlignment.BottomLeft);
+        var old = GameObject.Find("Calcada_Laboratorio");
+        if (old != null) UnityEngine.Object.DestroyImmediate(old);
+        var fundo = GameObject.Find("Fase/Fundo");
+        AddLabFloor(fundo != null ? fundo.transform : null);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[BecoBuilder] Chao embaixo da janela adicionado e cena salva.");
+    }
+
+    // sidewalk strip cut from Fundo_A, same pixel size and floor line, so it continues the alley ground
+    static GameObject AddLabFloor(Transform parent)
+    {
+        var go = new GameObject("Calcada_Laboratorio");
+        if (parent != null) go.transform.SetParent(parent, false);
+        go.transform.position = new Vector3(-1.5f, 0.03f - 210f / (1168f / BgHeight), 0f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = Spr(BecoArt + "Beco_ChaoLab.png");
+        sr.sortingOrder = -7;
+        sr.sharedMaterial = SpriteLitMaterial();
+        return go;
+    }
+
+    public static void BatchAddLabFloor()
+    {
+        try
+        {
+            EditorSceneManager.OpenScene(BecoScene, OpenSceneMode.Single);
+            AddLabFloorToOpenScene();
+            string shots = Environment.GetEnvironmentVariable("SHOT_DIR");
+            if (!string.IsNullOrEmpty(shots))
+            {
+                Directory.CreateDirectory(shots);
+                Shot(shots, "_aquecimento.png", new Vector3(8f, 4f, -10f), 6f);
+                Shot(shots, "chao_janela.png", new Vector3(8f, 4f, -10f), 6f);
+            }
+            EditorApplication.Exit(0);
+        }
+        catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+    }
+
+    // The Beco scene is hand-tuned by Giuliana now: it is only PATCHED (never rebuilt).
+    // Beco2 and Esconderijo are rebuilt from scratch. Sonho is left as it is.
     static void BuildAll()
     {
         ImportArt();
-        BuildBeco();
-        BuildSonho();
+        PatchBeco1();
+        BuildBeco2();
+        BuildEsconderijo();
         AddToBuildSettings();
         AssetDatabase.SaveAssets();
         Debug.Log("[BecoBuilder] Beco e Sonho montados.");
@@ -76,6 +134,7 @@ public static class BecoBuilder
         Imp(BecoArt + "Beco_Fundo_C.png", 976f / BgHeight, SpriteAlignment.BottomLeft);
         Imp(BecoArt + "Beco_Fundo_D.png", 976f / BgHeight, SpriteAlignment.BottomLeft);
         Imp(BecoArt + "Beco_LabParede.png", 16f, SpriteAlignment.BottomLeft);
+        Imp(BecoArt + "Beco_ChaoLab.png", 1168f / BgHeight, SpriteAlignment.BottomLeft);
         Imp(BecoArt + "Beco_Muro.png", 32f, SpriteAlignment.BottomCenter);
         Imp(BecoArt + "Beco_CaixaEmpurrar.png", 32f, SpriteAlignment.BottomCenter);
         Imp(BecoArt + "Beco_CercaFresta.png", 32f, SpriteAlignment.BottomCenter);
@@ -83,6 +142,12 @@ public static class BecoBuilder
         Imp(BecoArt + "Beco_SacoLixo.png", 1024f / 1.5f, SpriteAlignment.BottomCenter, false);
         Imp(BecoArt + "Beco_Hidrante.png", 64f, SpriteAlignment.BottomCenter);
         Imp(BecoArt + "Chuva_Gota.png", 32f, SpriteAlignment.Center);
+        for (int i = 0; i < 8; i++) Imp(DeitarArt + "Bigode_Deitar_" + i + ".png", 30f, SpriteAlignment.BottomCenter);
+        Imp(DeitarArt + "Bigode_Dormindo_0.png", 30f, SpriteAlignment.BottomCenter);
+        Imp(DeitarArt + "Bigode_Dormindo_1.png", 30f, SpriteAlignment.BottomCenter);
+        Imp(DeitarArt + "Sono_Z.png", 24f, SpriteAlignment.Center);
+        Imp(BecoArt + "Beco_Andaime.png", 24f, SpriteAlignment.TopCenter);
+        Imp(EscArt + "Esconderijo_Fundo.png", 16f, SpriteAlignment.BottomLeft);
         Imp(SonhoArt + "Sonho_Ceu.png", 10f, SpriteAlignment.BottomLeft);
         Imp(SonhoArt + "Sonho_Nuvem.png", 16f, SpriteAlignment.Center);
         Imp(SonhoArt + "Sonho_Deusa.png", 16f, SpriteAlignment.BottomCenter);
@@ -270,6 +335,9 @@ public static class BecoBuilder
         var so = new SerializedObject(go.GetComponent<NarratorTrigger>());
         so.FindProperty("narration").stringValue = text;
         so.FindProperty("showOnlyOnce").boolValue = true;
+        // dark panel: the default one is almost transparent and the text vanished over light clouds
+        so.FindProperty("backgroundColor").colorValue = new Color(0.06f, 0.04f, 0.12f, 0.82f);
+        // NOTE: the narrator font (JazzCreate Bubble) has no é ê ç õ à â - avoid them in the texts
         if (c.voices.TryGetValue(voice, out var src)) so.FindProperty("voiceSource").objectReferenceValue = src;
         so.ApplyModifiedPropertiesWithoutUndo();
     }
@@ -383,6 +451,7 @@ public static class BecoBuilder
         Sprite(c, "Fundo_C", Spr(BecoArt + "Beco_Fundo_C.png"), cx, cy, -20, bg);
         Sprite(c, "Fundo_D", Spr(BecoArt + "Beco_Fundo_D.png"), dx, dy, -20, bg);
         Sprite(c, "Laboratorio_Parede", Spr(BecoArt + "Beco_LabParede.png"), 0f, -0.05f, -8, bg);
+        AddLabFloor(bg);
 
         // ---------- the lab window Bigode jumps out of (sill top at y = 81px/16)
         float sill = 81f / 16f - 0.05f;
@@ -420,7 +489,7 @@ public static class BecoBuilder
         ColliderOnSprite(hid, 0.6f, 0.95f);
         // stack of (fixed) boxes to jump over during the chase
         var caixa = Spr(BecoArt + "Beco_CaixaEmpurrar.png");
-        foreach (var p in new[] { new Vector2(107f, 0f), new Vector2(108.5f, 0f), new Vector2(107.8f, 1.375f) })
+        foreach (var p in new[] { new Vector2(107f, 0f), new Vector2(108.5f, 0f) })
         {
             var b = Sprite(c, "Caixa_Fixa", caixa, p.x, p.y, 3, props);
             ColliderOnSprite(b, 0.98f, 1f);
@@ -436,25 +505,28 @@ public static class BecoBuilder
 
         // ---------- the stray dog (Trovao's AI and sprites, tinted until it gets its own art)
         c.dog.name = "CaoVadio";
-        c.dog.transform.position = new Vector3(62f, 0.05f, 0f);
+        c.dog.transform.position = new Vector3(64f, 0.05f, 0f);
         foreach (var sr in c.dog.GetComponentsInChildren<SpriteRenderer>(true)) sr.color = new Color(0.78f, 0.6f, 0.45f);
         var ai = new SerializedObject(c.dog.GetComponent<EnemyChaseAI2D>());
         ai.FindProperty("patrolPoints").arraySize = 0;
         ai.FindProperty("player").objectReferenceValue = c.bigode.transform;
-        ai.FindProperty("detectionRadius").floatValue = 7f;
+        ai.FindProperty("detectionRadius").floatValue = 6f;
         ai.FindProperty("loseRadius").floatValue = 60f;
-        ai.FindProperty("chaseSpeed").floatValue = 6.3f;
-        ai.FindProperty("maxSlowdown").floatValue = 0.15f;
-        ai.FindProperty("jumpForce").floatValue = 8f;
+        ai.FindProperty("chaseSpeed").floatValue = 5.4f;   // Bigode walks at 6 and runs at ~9.6
+        ai.FindProperty("maxSlowdown").floatValue = 0.1f;
+        ai.FindProperty("jumpForce").floatValue = 6.8f;    // ~2.4 high: clears the dumpsters (1.95) without flying
+        ai.FindProperty("maxMidairJumps").intValue = 0;   // no double jumps in the air
+        ai.FindProperty("catchDistance").floatValue = 0.5f;
+        ai.FindProperty("zoomInAmount").floatValue = 0f; // no fear zoom in the Beco (it got in the way)
         ai.ApplyModifiedPropertiesWithoutUndo();
 
         // ---------- narration
-        Narration(c, "Narrador_Janela", "Ar fresco... e chuva! Nunca pensei que ia gostar de me molhar. Mas que lugar é esse? Nada aqui tem cheiro de casa.", 6f, 3f, 14f, 10f);
-        Narration(c, "Narrador_Muro", "Um muro alto demais pra pular... Mas aquela caixa lá atrás parece leve. E se eu empurrar ela até aqui?", 33f, 0f, wallX - 1.3f, 6f);
+        Narration(c, "Narrador_Janela", "Ar fresco... e chuva! Nunca pensei que ia gostar de me molhar. Mas onde eu vim parar? Nada aqui tem cheiro de casa.", 6f, 3f, 14f, 10f);
+        Narration(c, "Narrador_Muro", "Um muro alto demais pra pular... Mas aquela caixa lá atrás parece leve. E se eu empurrá-la para perto do muro?", 33f, 0f, wallX - 1.3f, 6f);
         Narration(c, "Narrador_Cachorro", "Shhh... tem um cachorro dormindo lá embaixo. E ele não parece nada amigável.", wallX - 1.2f, 4f, wallX + 3f, 10f);
         Narration(c, "Narrador_Corre", "Ele acordou! Corre, Bigode! Segura o Shift, mas cuidado com o fôlego!", 63f, 0f, 69f, 8f);
         Narration(c, "Narrador_Fresta", "Ali! Uma fresta na cerca... pequena demais pra ele!", 112f, 0f, 118f, 8f);
-        Narration(c, "Narrador_Ufa", "Ufa... ele não cabe aqui. Mas também não vai embora. Melhor descansar um pouco...", fenceX + 1.6f, 0f, L, 8f);
+        Narration(c, "Narrador_Ufa", "Ufa... ele não cabe aqui. Mas continua ali fora, esperando. Melhor descansar um pouco...", fenceX + 1.6f, 0f, L, 8f);
 
         // ---------- lights (lamps painted on the backgrounds + the lab window)
         Color warm = new Color(1f, 0.78f, 0.45f);
@@ -472,6 +544,27 @@ public static class BecoBuilder
         SetupCommon(c, new Vector2(10.2f, sill + 0.02f), new Vector2(-2.7f, 0f), L, -2.45f, 14.6f,
                     new Color(0.6f, 0.68f, 0.95f), 0.78f,
                     "Pressione E para descansar", "", "Sonho", new Vector2(L - 2.5f, 1f));
+
+        // ---------- after the fence gap: Bigode lies down and sleeps, then the dream starts
+        UnityEngine.Object.DestroyImmediate(c.end); // replaced by the sleep cutscene
+        var sleep = new GameObject("Dormir_Esconderijo");
+        sleep.transform.SetParent(c.level, false);
+        sleep.transform.position = new Vector3((fenceX + 1.4f + L) / 2f, 2f, 0f);
+        var sleepBox = sleep.AddComponent<BoxCollider2D>();
+        sleepBox.isTrigger = true;
+        sleepBox.size = new Vector2(L - (fenceX + 1.4f), 4f);
+        var cut = sleep.AddComponent<SleepCutscene2D>();
+        var cso = new SerializedObject(cut);
+        var lie = cso.FindProperty("lieDownFrames");
+        lie.arraySize = 8;
+        for (int i = 0; i < 8; i++) lie.GetArrayElementAtIndex(i).objectReferenceValue = Spr(DeitarArt + "Bigode_Deitar_" + i + ".png");
+        var sl = cso.FindProperty("sleepFrames");
+        sl.arraySize = 2;
+        sl.GetArrayElementAtIndex(0).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_0.png");
+        sl.GetArrayElementAtIndex(1).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_1.png");
+        cso.FindProperty("zSprite").objectReferenceValue = Spr(DeitarArt + "Sono_Z.png");
+        cso.FindProperty("nextSceneName").stringValue = "Sonho";
+        cso.ApplyModifiedPropertiesWithoutUndo();
 
         // ---------- rain (follows the camera, simulated in world space)
         var mainCam = c.scene.GetRootGameObjects().First(g => g.name == "Main Camera");
@@ -532,10 +625,10 @@ public static class BecoBuilder
         if (c.dog != null) UnityEngine.Object.DestroyImmediate(c.dog);
 
         Narration(c, "Narrador_Acorda", "Hm? A chuva parou... o cheiro de lixo sumiu... Eu estou sonhando?", 1f, 0f, 9f, 6f);
-        Narration(c, "Narrador_Chamado", "Que estranho. Parece que alguém está me chamando lá em cima...", 15f, 0f, 24f, 6f);
-        Narration(c, "Deusa_1", "Pequeno Bigode... Eu vi você escapar das gaiolas e correr na chuva.", 41f, 3.6f, 47f, 9f, "Fina");
-        Narration(c, "Deusa_2", "Eu sou a Deusa Gata, guardiã das sete vidas de todos os gatos. Lá fora, as ruas têm seus próprios predadores.", 47f, 3.6f, 51f, 9f, "Fina");
-        Narration(c, "Deusa_3", "Quando a fome e o medo apertarem, siga o cheiro de casa. Ele vai te dar forças para saltar mais alto do que nunca. Agora... acorde.", 51f, 3.6f, 55f, 9f, "Fina");
+        Narration(c, "Narrador_Chamado", "Que estranho. Parece que tem alguma coisa me chamando lá em cima...", 15f, 0f, 24f, 6f);
+        Narration(c, "Deusa_1", "Pequeno Bigode... Eu vi quando escapou das gaiolas e correu na chuva.", 41f, 3.6f, 47f, 9f, "Fina");
+        Narration(c, "Deusa_2", "Eu sou a Deusa Gata, guardiã das sete vidas de todos os gatos. Lá fora, as ruas guardam seus próprios predadores.", 47f, 3.6f, 51f, 9f, "Fina");
+        Narration(c, "Deusa_3", "Quando a fome e o medo apertarem, siga o cheiro de casa. Ele vai te dar a coragem e o fôlego para saltar mais alto do que nunca. Agora... acorde.", 51f, 3.6f, 55f, 9f, "Fina");
 
         // floating sparkles
         var mainCam = c.scene.GetRootGameObjects().First(g => g.name == "Main Camera");
@@ -580,11 +673,11 @@ public static class BecoBuilder
     static void AddToBuildSettings()
     {
         var list = EditorBuildSettings.scenes.ToList();
-        list.RemoveAll(s => s.path == BecoScene || s.path == SonhoScene);
+        string[] mine = { BecoScene, Beco2Scene, EscScene, SonhoScene };
+        list.RemoveAll(s => mine.Contains(s.path));
         int i = list.FindIndex(s => s.path == Template);
         i = i < 0 ? list.Count : i + 1;
-        list.Insert(i, new EditorBuildSettingsScene(BecoScene, true));
-        list.Insert(i + 1, new EditorBuildSettingsScene(SonhoScene, true));
+        foreach (var path in mine) list.Insert(i++, new EditorBuildSettingsScene(path, true));
         EditorBuildSettings.scenes = list.ToArray();
     }
 
@@ -594,17 +687,298 @@ public static class BecoBuilder
         Directory.CreateDirectory(dir);
         var s = EditorSceneManager.OpenScene(BecoScene, OpenSceneMode.Single);
         SimulateParticles(s);
-        Shot(dir, "_aquecimento.png", new Vector3(14f, 6f, -10f), 8f);
-        Shot(dir, "beco_1_janela.png", new Vector3(14f, 6f, -10f), 8f);
-        Shot(dir, "beco_2_caixa_muro.png", new Vector3(34f, 6f, -10f), 8f);
-        Shot(dir, "beco_3_cachorro.png", new Vector3(62f, 6f, -10f), 8f);
-        Shot(dir, "beco_4_meio.png", new Vector3(90f, 6f, -10f), 8f);
-        Shot(dir, "beco_5_fresta.png", new Vector3(116f, 6f, -10f), 8f);
-        Shot(dir, "beco_geral.png", new Vector3(65f, 6f, -10f), 36f, 2400, 1350);
-        s = EditorSceneManager.OpenScene(SonhoScene, OpenSceneMode.Single);
+        Shot(dir, "_aquecimento.png", new Vector3(114f, 5f, -10f), 8f);
+        Shot(dir, "beco1_final.png", new Vector3(116f, 5f, -10f), 8f);
+        s = EditorSceneManager.OpenScene(Beco2Scene, OpenSceneMode.Single);
         SimulateParticles(s);
-        Shot(dir, "sonho_1.png", new Vector3(12f, 5.5f, -10f), 8f);
-        Shot(dir, "sonho_2_deusa.png", new Vector3(50f, 5.5f, -10f), 8f);
+        Shot(dir, "beco2_inicio.png", new Vector3(14f, 6f, -10f), 8f);
+        Shot(dir, "beco2_meio.png", new Vector3(50f, 6f, -10f), 8f);
+        Shot(dir, "beco2_fim.png", new Vector3(90f, 6f, -10f), 8f);
+        Shot(dir, "beco2_geral.png", new Vector3(52f, 6f, -10f), 30f, 2400, 1350);
+        s = EditorSceneManager.OpenScene(EscScene, OpenSceneMode.Single);
+        Shot(dir, "esconderijo.png", new Vector3(15f, 6.5f, -10f), 8.5f);
+    }
+
+    // ================================================================== BECO 1 (patch only)
+    // Ends the hand-tuned Beco with a tall wall that only Bigode can climb (box -> scaffold -> wall)
+    // and an automatic exit to Beco2. Safe to run again: it removes what it added before.
+    static readonly string[] PatchNames = { "Degrau_Caixa", "Andaime_Saida", "Muro_Grande", "Muro_Grande_Colisor", "Saida_Para_Beco2", "Narrador_Andaime" };
+
+    static void PatchBeco1()
+    {
+        var scene = EditorSceneManager.OpenScene(BecoScene, OpenSceneMode.Single);
+        var all = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).Select(t => t.gameObject).ToList();
+        GameObject Find(string n) => all.FirstOrDefault(g => g != null && g.name == n);
+
+        // remove the old ending (fence gap + sleep) and anything this patch added before
+        foreach (var n in PatchNames.Concat(new[] { "Cerca_Fresta", "Bloqueio_Cachorro (so o cao bate)", "Dormir_Esconderijo", "Narrador_Fresta", "Narrador_Ufa" }))
+            foreach (var g in all.Where(g => g != null && g.name == n).ToList())
+                UnityEngine.Object.DestroyImmediate(g);
+
+        var chao = Find("Chao").GetComponent<BoxCollider2D>();
+        float F = chao.bounds.max.y;               // her floor height
+        var objetos = Find("Objetos").transform;
+
+        // the dog: easier to get past (starts farther from the wall, slower)
+        var dog = Find("CaoVadio");
+        if (dog.transform.position.x < 58f) dog.transform.position = new Vector3(58f, dog.transform.position.y, 0f);
+        var ai = new SerializedObject(dog.GetComponent<EnemyChaseAI2D>());
+        ai.FindProperty("chaseSpeed").floatValue = 5.0f;
+        ai.FindProperty("jumpForce").floatValue = 6.8f;
+        ai.FindProperty("maxMidairJumps").intValue = 0;
+        ai.FindProperty("zoomInAmount").floatValue = 0f;
+        ai.ApplyModifiedPropertiesWithoutUndo();
+
+        // box -> scaffold -> tall wall
+        var step = PlainSprite("Degrau_Caixa", Spr(BecoArt + "Beco_CaixaEmpurrar.png"), 120.5f, F, 3, objetos);
+        ColliderOnSprite(step, 0.98f, 1f);
+        Scaffold("Andaime_Saida", 123.5f, F + 4.2f, objetos);
+        var wall = PlainSprite("Muro_Grande", Spr(BecoArt + "Beco_Muro.png"), 127.2f, F, -4, objetos);
+        wall.transform.localScale = new Vector3(1f, 1.45f, 1f);
+        var wc = new GameObject("Muro_Grande_Colisor") { layer = GroundLayer };
+        wc.transform.SetParent(objetos, false);
+        wc.transform.position = new Vector3(127.2f, F + 3f, 0f);
+        wc.AddComponent<BoxCollider2D>().size = new Vector2(2.4f, 6f);
+
+        // exit on top of the wall
+        var exit = new GameObject("Saida_Para_Beco2");
+        exit.transform.SetParent(objetos, false);
+        exit.transform.position = new Vector3(128f, F + 7.5f, 0f);
+        exit.AddComponent<BoxCollider2D>().size = new Vector2(2f, 3f);
+        var ex = new SerializedObject(exit.AddComponent<SceneExitTrigger2D>());
+        ex.FindProperty("nextSceneName").stringValue = "Beco2";
+        ex.ApplyModifiedPropertiesWithoutUndo();
+
+        var template = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<NarratorTrigger>(true)).FirstOrDefault();
+        if (template != null)
+            NarrationFrom(template, "Narrador_Andaime", "Um muro enorme! Sobe na caixa e depois no andaime, rápido!", 110f, F, 121f, F + 8f);
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+    }
+
+    static GameObject PlainSprite(string name, Sprite s, float x, float y, int order, Transform parent, float scale = 1f)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.position = new Vector3(x, y, 0f);
+        go.transform.localScale = Vector3.one * scale;
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = s; sr.sortingOrder = order; sr.sharedMaterial = SpriteLitMaterial();
+        return go;
+    }
+
+    // one-way metal platform; (x, top) = centre of its walkable top edge
+    static GameObject Scaffold(string name, float x, float top, Transform parent)
+    {
+        var go = PlainSprite(name, Spr(BecoArt + "Beco_Andaime.png"), x, top, 5, parent);
+        go.layer = GroundLayer;
+        var b = go.AddComponent<BoxCollider2D>();
+        b.size = new Vector2(3.9f, 0.25f);
+        b.offset = new Vector2(0f, -0.125f);
+        b.usedByEffector = true;
+        var e = go.AddComponent<PlatformEffector2D>();
+        e.useOneWay = true; e.surfaceArc = 160f;
+        return go;
+    }
+
+    static void NarrationFrom(NarratorTrigger template, string name, string text, float xMin, float yMin, float xMax, float yMax)
+    {
+        var go = UnityEngine.Object.Instantiate(template.gameObject, template.transform.parent);
+        go.name = name;
+        go.SetActive(true);
+        go.transform.position = new Vector3((xMin + xMax) / 2f, (yMin + yMax) / 2f, 0f);
+        go.transform.rotation = Quaternion.identity; go.transform.localScale = Vector3.one;
+        float hx = (xMax - xMin) / 2f, hy = (yMax - yMin) / 2f;
+        var poly = go.GetComponent<PolygonCollider2D>();
+        if (poly != null)
+        {
+            poly.offset = Vector2.zero; poly.pathCount = 1;
+            poly.SetPath(0, new[] { new Vector2(-hx, -hy), new Vector2(hx, -hy), new Vector2(hx, hy), new Vector2(-hx, hy) });
+        }
+        var so = new SerializedObject(go.GetComponent<NarratorTrigger>());
+        so.FindProperty("narration").stringValue = text;
+        so.FindProperty("showOnlyOnce").boolValue = true;
+        so.FindProperty("backgroundColor").colorValue = new Color(0.06f, 0.04f, 0.12f, 0.82f);
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static void Rain(Ctx c)
+    {
+        var mainCam = c.scene.GetRootGameObjects().First(g => g.name == "Main Camera");
+        var rain = new GameObject("Chuva");
+        rain.transform.SetParent(mainCam.transform, false);
+        rain.transform.localPosition = new Vector3(2f, 10f, 10f);
+        rain.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        var ps = rain.AddComponent<ParticleSystem>();
+        var main = ps.main;
+        main.startLifetime = 1.3f; main.startSpeed = 22f;
+        main.startSize3D = true; main.startSizeX = 0.07f; main.startSizeY = 0.6f; main.startSizeZ = 1f;
+        main.maxParticles = 3000; main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.startColor = new Color(0.8f, 0.85f, 1f, 0.55f); main.prewarm = true;
+        var em = ps.emission; em.rateOverTime = 700f;
+        var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(40f, 4f, 0.1f);
+        var vel = ps.velocityOverLifetime; vel.enabled = true; vel.space = ParticleSystemSimulationSpace.World;
+        vel.x = new ParticleSystem.MinMaxCurve(-2.5f); vel.y = new ParticleSystem.MinMaxCurve(0f); vel.z = new ParticleSystem.MinMaxCurve(0f);
+        var pr = rain.GetComponent<ParticleSystemRenderer>();
+        pr.renderMode = ParticleSystemRenderMode.Billboard;
+        pr.sharedMaterial = ParticleMat("Chuva", Spr(BecoArt + "Chuva_Gota.png"));
+        pr.sortingOrder = 60;
+    }
+
+    // ================================================================== BECO 2: chase over the scaffolds
+    static void BuildBeco2()
+    {
+        var c = OpenFromTemplate(Beco2Scene);
+        var bg = new GameObject("Fundo").transform; bg.SetParent(c.level, false);
+        var props = new GameObject("Objetos").transform; props.SetParent(c.level, false);
+
+        // mirrored alley pieces (different from the first Beco)
+        float ppuB = 1168f / BgHeight, ppuC = 976f / BgHeight;
+        float wC = 2400f / ppuC, wB = 1016f / ppuB;
+        float x0 = 0f;
+        void Mirrored(string name, string file, float width, float y)
+        {
+            var go = Sprite(c, name, Spr(BecoArt + file), x0 + width, y, -20, bg);
+            go.GetComponent<SpriteRenderer>().flipX = true;   // flips around the bottom-left pivot
+            x0 += width;
+        }
+        Mirrored("Fundo_C_espelho", "Beco_Fundo_C.png", wC, -0.139f * BgHeight);
+        Mirrored("Fundo_D_espelho", "Beco_Fundo_D.png", wC, -0.15f * BgHeight);
+        Mirrored("Fundo_B_espelho", "Beco_Fundo_B.png", wB, -0.144f * BgHeight);
+        float L = x0;
+
+        // start: on top of the wall Bigode just climbed
+        TallWall(c, props, 1.5f, "Muro_Inicio");
+
+        // the scaffold route (x, top). The dog cannot reach anything above ~2.4.
+        var route = new[]
+        {
+            new Vector2(6.5f, 5.0f), new Vector2(13f, 5.6f), new Vector2(19.5f, 4.6f), new Vector2(26f, 5.6f),
+            new Vector2(33f, 6.2f), new Vector2(39.5f, 5.2f), new Vector2(45f, 4.8f), new Vector2(49f, 4.8f),
+            new Vector2(57f, 5.6f), new Vector2(63.5f, 4.6f), new Vector2(70f, 5.4f), new Vector2(76.5f, 6.0f), new Vector2(82.5f, 4.0f)
+        };
+        int k = 0;
+        foreach (var p in route) Scaffold("Andaime_" + (k++), p.x, p.y, props);
+
+        // ground clutter the dog jumps over
+        var cacamba = Spr(BecoArt + "Beco_Cacamba.png");
+        var saco = Spr(BecoArt + "Beco_SacoLixo.png");
+        foreach (float x in new[] { 29f, 61f })
+        {
+            var cb = Sprite(c, "Cacamba", cacamba, x, -0.33f, 2, props);
+            var col = Solid(c, "Cacamba_Colisor", x - 1.85f, 0f, x + 1.85f, 1.95f);
+            col.transform.SetParent(cb.transform, true);
+            Sprite(c, "SacoLixo", saco, x + 2.6f, -0.05f, 3, props, 0.75f);
+        }
+
+        // the dog can't pass this wall: Bigode jumps it from the last scaffold
+        TallWall(c, props, 87f, "Muro_Final");
+
+        // the fence gap: Bigode slips behind the fence (drawn in front of him) into the dark
+        float fenceX = 97f;
+        Sprite(c, "Cerca_Fresta", Spr(BecoArt + "Beco_CercaFresta.png"), fenceX, -0.05f, 15, props, 1.3f);
+        Lamp(c, fenceX - 1.2f, 0.6f, new Color(1f, 0.85f, 0.55f), 2.2f, 1f);
+        var exit = new GameObject("Saida_Para_Esconderijo");
+        exit.transform.SetParent(c.level, false);
+        exit.transform.position = new Vector3(fenceX + 0.2f, 0.8f, 0f);
+        exit.AddComponent<BoxCollider2D>().size = new Vector2(0.8f, 1.6f);
+        var ex = new SerializedObject(exit.AddComponent<SceneExitTrigger2D>());
+        ex.FindProperty("nextSceneName").stringValue = "Esconderijo";
+        ex.FindProperty("fadeDuration").floatValue = 1.2f;
+        ex.ApplyModifiedPropertiesWithoutUndo();
+
+        // dog waiting below, it sees Bigode at once and follows him under the scaffolds
+        c.dog.name = "CaoVadio";
+        c.dog.transform.position = new Vector3(9f, 0.05f, 0f);
+        foreach (var sr in c.dog.GetComponentsInChildren<SpriteRenderer>(true)) sr.color = new Color(0.78f, 0.6f, 0.45f);
+        var ai = new SerializedObject(c.dog.GetComponent<EnemyChaseAI2D>());
+        ai.FindProperty("patrolPoints").arraySize = 0;
+        ai.FindProperty("player").objectReferenceValue = c.bigode.transform;
+        ai.FindProperty("detectionRadius").floatValue = 10f;
+        ai.FindProperty("loseRadius").floatValue = 60f;
+        ai.FindProperty("chaseSpeed").floatValue = 5.0f;
+        ai.FindProperty("maxSlowdown").floatValue = 0.1f;
+        ai.FindProperty("jumpForce").floatValue = 6.8f;
+        ai.FindProperty("maxMidairJumps").intValue = 0;
+        ai.FindProperty("catchDistance").floatValue = 0.5f;
+        ai.FindProperty("zoomInAmount").floatValue = 0f;
+        ai.ApplyModifiedPropertiesWithoutUndo();
+
+        Narration(c, "Narrador_Inicio", "Ele está lá embaixo, esperando eu cair! Vamos pelos andaimes, Bigode. Nada de olhar pra baixo!", 0f, 5f, 6f, 10f);
+        Narration(c, "Narrador_Meio", "Isso! Continua pulando, ele não alcança a gente aqui em cima!", 43f, 4.8f, 51f, 10f);
+        Narration(c, "Narrador_MuroFinal", "Outro muro! Ele não passa daqui. Pula, Bigode!", 80f, 4f, 87f, 10f);
+        Narration(c, "Narrador_Fresta", "Ali! Uma fresta na cerca, pequena demais pra ele. Entra!", 89f, 0f, fenceX - 0.6f, 5f);
+
+        // lamps painted on the mirrored backgrounds
+        Color warm = new Color(1f, 0.78f, 0.45f);
+        float MirrorX(float start, float width, float px, float ppu) => start + width - px / ppu;
+        float Y(float oy, float ppu, float imgH, float py) => oy + (imgH - py) / ppu;
+        Lamp(c, MirrorX(0f, wC, 1164f, ppuC), Y(-0.139f * BgHeight, ppuC, 976f, 558f), warm, 5f, 1f);
+        Lamp(c, MirrorX(0f, wC, 240f, ppuC), Y(-0.139f * BgHeight, ppuC, 976f, 360f), new Color(1f, 0.35f, 0.85f), 6f, 1.2f);
+        foreach (var p in new[] { new Vector2(168f, 474f), new Vector2(892f, 476f), new Vector2(1836f, 404f) })
+            Lamp(c, MirrorX(wC, wC, p.x, ppuC), Y(-0.15f * BgHeight, ppuC, 976f, p.y), warm, 5f, 0.9f);
+        Lamp(c, MirrorX(wC, wC, 1380f, ppuC), Y(-0.15f * BgHeight, ppuC, 976f, 420f), new Color(0.85f, 0.35f, 1f), 6f, 1.1f);
+        Lamp(c, MirrorX(2f * wC, wB, 112f, ppuB), Y(-0.144f * BgHeight, ppuB, 1168f, 488f), warm, 7f, 1.1f);
+
+        SetupCommon(c, new Vector2(2.2f, 6.02f), new Vector2(-1.5f, 0f), L, -2.45f, 14.6f,
+                    new Color(0.6f, 0.68f, 0.95f), 0.78f, "", "", "", new Vector2(L + 5f, 0f));
+        UnityEngine.Object.DestroyImmediate(c.end);
+        Rain(c);
+        Finish(c);
+    }
+
+    static void TallWall(Ctx c, Transform parent, float x, string name)
+    {
+        var wall = Sprite(c, name, Spr(BecoArt + "Beco_Muro.png"), x, 0f, -4, parent);
+        wall.transform.localScale = new Vector3(1f, 1.45f, 1f);
+        Solid(c, name + "_Colisor", x - 1.2f, 0f, x + 1.2f, 6f, GroundLayer, parent);
+    }
+
+    // ================================================================== ESCONDERIJO: dark hiding place, he sleeps
+    static void BuildEsconderijo()
+    {
+        var c = OpenFromTemplate(EscScene);
+        const float L = 30f;
+        Sprite(c, "Esconderijo_Fundo", Spr(EscArt + "Esconderijo_Fundo.png"), 0f, -2f, -20, c.level);
+        if (c.dog != null) UnityEngine.Object.DestroyImmediate(c.dog);
+
+        Lamp(c, 1.2f, 0.9f, new Color(0.55f, 0.68f, 1f), 9f, 1.2f);     // street light through the gap
+        Lamp(c, 23.8f, 9f, new Color(1f, 0.72f, 0.4f), 9f, 0.7f);       // warm crack
+        Lamp(c, 25f, 1.2f, new Color(1f, 0.75f, 0.45f), 4f, 0.5f);       // the bed corner
+
+        // the dog barking outside when Bigode gets in
+        var barkClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Cachorros/Som_Trovão.wav");
+        if (barkClip != null)
+        {
+            var bark = new GameObject("Latido_LaFora");
+            bark.transform.SetParent(c.level, false);
+            var a = bark.AddComponent<AudioSource>();
+            a.clip = barkClip; a.playOnAwake = true; a.loop = false; a.volume = 0.55f; a.pitch = 0.85f;
+        }
+
+        Narration(c, "Narrador_Ufa", "Ufa... ele não cabe aqui. Mas continua lá fora, esperando.", 0f, 0f, 9f, 6f);
+        Narration(c, "Narrador_Cama", "Que escuro... mas quentinho. Acho que posso descansar um pouco...", 16f, 0f, 22.5f, 6f);
+
+        var sleep = new GameObject("Dormir_Esconderijo");
+        sleep.transform.SetParent(c.level, false);
+        sleep.transform.position = new Vector3(24.5f, 1.5f, 0f);
+        var box = sleep.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(3f, 3f);
+        var cso = new SerializedObject(sleep.AddComponent<SleepCutscene2D>());
+        var lie = cso.FindProperty("lieDownFrames"); lie.arraySize = 8;
+        for (int i = 0; i < 8; i++) lie.GetArrayElementAtIndex(i).objectReferenceValue = Spr(DeitarArt + "Bigode_Deitar_" + i + ".png");
+        var sl = cso.FindProperty("sleepFrames"); sl.arraySize = 2;
+        sl.GetArrayElementAtIndex(0).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_0.png");
+        sl.GetArrayElementAtIndex(1).objectReferenceValue = Spr(DeitarArt + "Bigode_Dormindo_1.png");
+        cso.FindProperty("zSprite").objectReferenceValue = Spr(DeitarArt + "Sono_Z.png");
+        cso.FindProperty("nextSceneName").stringValue = "Sonho";
+        cso.FindProperty("sleepSeconds").floatValue = 4.5f;
+        cso.ApplyModifiedPropertiesWithoutUndo();
+
+        SetupCommon(c, new Vector2(6f, 0.02f), new Vector2(-5.5f, 0f), L, -2f, 15f,
+                    new Color(0.5f, 0.55f, 0.8f), 0.35f, "", "", "", new Vector2(L + 5f, 0f));
+        UnityEngine.Object.DestroyImmediate(c.end);
+        Finish(c);
     }
 
     static void SimulateParticles(Scene s)
