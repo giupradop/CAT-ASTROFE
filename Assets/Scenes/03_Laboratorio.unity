@@ -25792,7 +25792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "Meu Deus! Bigodes?! O que aconteceu?! Onde estamos?!"
+  narration: Meu Deus! Bigodes?! O que aconteceu?! Onde estamos?!
   letterDelay: 0.03
   punctuationPause: 0.2
   voiceSource: {fileID: 285321740}
@@ -25963,7 +25963,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 26.943073, y: 4.755025, z: -30}
+  m_LocalPosition: {x: 26.708471, y: 4.755025, z: -30}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26485,7 +26485,7 @@ Transform:
   m_GameObject: {fileID: 633054769}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.708662, y: 4.755029, z: -30}
+  m_LocalPosition: {x: 20.706463, y: 4.755029, z: -30}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81945,8 +81945,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6591615398704129395, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6591615398704129395, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6591615398704129395, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5067680652751594230, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
@@ -125344,6 +125357,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1d5e5e42ff8c7864a959c45300254036, type: 3}
+--- !u!1 &1731457629
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1731457631}
+  - component: {fileID: 1731457630}
+  m_Layer: 0
+  m_Name: Acordar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1731457630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731457629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f76531d2e0538f469705f18a4c5d4e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WakeUpIntro2D
+  player: {fileID: 0}
+  sleepFrame: {fileID: 21300000, guid: 25aecfdc08282a54b94a0732bf86fc49, type: 3}
+  standUpFrames:
+  - {fileID: 21300000, guid: 0c7771b921a6bf24499a3f4e3177c248, type: 3}
+  - {fileID: 21300000, guid: 0225eb0fce2e6cf48a0a31fff6cc7f32, type: 3}
+  - {fileID: 21300000, guid: 9db66a706ab3570438d1b9657203e0d6, type: 3}
+  - {fileID: 21300000, guid: 12f91db661828164b8d077ca1fabe407, type: 3}
+  - {fileID: 21300000, guid: ac927ef14a7822d458cf78646a1158b2, type: 3}
+  - {fileID: 21300000, guid: 8ef2c8e24dee42a47a564d7da706ca4a, type: 3}
+  - {fileID: 21300000, guid: 21ea115383639d34bad3e0a75285f062, type: 3}
+  - {fileID: 21300000, guid: 5fe8c998ccbec8e44bc6f832d3612d31, type: 3}
+  sleepSeconds: 1.5
+  frameTime: 0.11
+--- !u!4 &1731457631
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731457629}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1749877656
 GameObject:
   m_ObjectHideFlags: 0
@@ -137101,3 +137171,4 @@ SceneRoots:
   - {fileID: 1728612553}
   - {fileID: 1163977279}
   - {fileID: 269051067}
+  - {fileID: 1731457631}

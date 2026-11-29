@@ -202,7 +202,7 @@ Transform:
   m_GameObject: {fileID: 25331205}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 50, y: 2.1, z: 0}
+  m_LocalPosition: {x: 50, y: 3.29, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -242,7 +242,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 4.8118725, y: -0.18917131}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -252,7 +252,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 9.907967, y: 4.2}
+  m_Size: {x: 19.531712, y: 3.8216572}
   m_EdgeRadius: 0
 --- !u!1 &32968029
 GameObject:
@@ -431,8 +431,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -3.42, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2041388236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -584,7 +584,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.222218, y: 5.5499997, z: -30}
+  m_LocalPosition: {x: 15.622911, y: 5.5499997, z: -30}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1145,10 +1145,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Esse gosto... me lembra de casa! E esse brilho... igual no sonho! Sinto que posso pular mais alto do que nunca!
-  letterDelay: 0.04
+  narration: "Uma latinha intacta! Agora voc\xEA tem suas for\xE7as de volta Bigodes! "
+  letterDelay: 0.03
   punctuationPause: 0.3
-  voiceSource: {fileID: 7154932976817998213}
+  voiceSource: {fileID: 6033261546984134183}
   pitchVariation: 0.1
   soundEveryNLetters: 2
   fontSize: 60
@@ -1228,6 +1228,119 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6601470911768657228}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &822237307
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 822237308}
+  - component: {fileID: 822237310}
+  - component: {fileID: 822237309}
+  m_Layer: 0
+  m_Name: Narrador_Surpresa
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &822237308
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822237307}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 8.54, y: 2.81, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6601470911768657228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &822237309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822237307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  narration: "O QUE!? COMO VOC\xCA PULOU T\xC3O ALTO!?"
+  letterDelay: 0.03
+  punctuationPause: 0.3
+  voiceSource: {fileID: 6033261546984134183}
+  pitchVariation: 0.1
+  soundEveryNLetters: 2
+  fontSize: 60
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.46666667}
+  glowSize: 0.154
+  backgroundColor: {r: 0.06, g: 0.04, b: 0.12, a: 0.82}
+  font: {fileID: 11400000, guid: 230ff8ca72e7a564cb3a7134fe03a230, type: 2}
+  pixelFont: {fileID: 12800000, guid: bb2dffc07ad704a28aa9186221cc902e, type: 2}
+  pixelScale: 8
+  hideDelay: 1
+  fadeDuration: 0.4
+  showOnlyOnce: 1
+--- !u!60 &822237310
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822237307}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -3.25, y: -3}
+      - {x: 3.25, y: -3}
+      - {x: 3.25, y: 3}
+      - {x: -3.25, y: 3}
+  m_UseDelaunayMesh: 1
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1261,7 +1374,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 53b48b7060616aa41b009db76a17d502, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
 --- !u!4 &832575519
 Transform:
   m_ObjectHideFlags: 0
@@ -1322,10 +1435,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: Amanheceu... a chuva parou e o cachorro foi embora. Ufa!
+  narration: "BIGODES! VOC\xEA ESTAVA ANDANDO DORMINDO! j\xE1 \xE9 de manh\xE3 amigo, tempos que ir!"
   letterDelay: 0.04
   punctuationPause: 0.3
-  voiceSource: {fileID: 7154932976817998213}
+  voiceSource: {fileID: 3242010749882309670}
   pitchVariation: 0.1
   soundEveryNLetters: 2
   fontSize: 60
@@ -1524,7 +1637,7 @@ Transform:
   m_GameObject: {fileID: 1010476499}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 31.315071, y: -1, z: 0}
+  m_LocalPosition: {x: 31.315071, y: 0.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1602,7 +1715,7 @@ Transform:
   m_GameObject: {fileID: 1116209380}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46.5, y: -0.05, z: 0}
+  m_LocalPosition: {x: 46.5, y: 1.14, z: 0}
   m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1702,6 +1815,135 @@ Transform:
   - {fileID: 424622063}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1121785750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1121785751}
+  - component: {fileID: 1121785752}
+  m_Layer: 0
+  m_Name: Deusa
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1121785751
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121785750}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 18.54475, y: 4.48209, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6601470911768657228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1121785752
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121785750}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e1872ff4d2514ec41a2713ca0c7df418, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.3
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &1177400910
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1745,7 +1987,7 @@ PrefabInstance:
     - target: {fileID: 3803900768381744079, guid: fa6e7a666b8cb7143aa4654329ac6cb4, type: 3}
       propertyPath: m_Resource
       value: 
-      objectReference: {fileID: 8300000, guid: 8261943d1ac2fac4ba812c50ced8bd06, type: 3}
+      objectReference: {fileID: 8300000, guid: f44b926d10e9cf84ebf56ee81dae143c, type: 3}
     - target: {fileID: 7527791246574233408, guid: fa6e7a666b8cb7143aa4654329ac6cb4, type: 3}
       propertyPath: m_Name
       value: SceneStarter
@@ -1841,8 +2083,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2879b8e91678d1e4e8374f9e685687e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodPowerUp2D
-  promptMessage: Pressione E para comer
-  promptImage: {fileID: 0}
+  promptMessage: 
+  promptImage: {fileID: 201905047041760234, guid: 034fc87b9a91d24428198ae574311489, type: 3}
   boostedJumpForce: 10
   sparkles: {fileID: 1201969863}
   activateAfterEating: {fileID: 776141077}
@@ -2168,7 +2410,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -2185,7 +2427,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -4239,7 +4481,7 @@ Transform:
   m_GameObject: {fileID: 1269424936}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 51, y: -0.05, z: 0}
+  m_LocalPosition: {x: 51, y: 1.14, z: 0}
   m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4331,7 +4573,7 @@ Transform:
   m_GameObject: {fileID: 1359449281}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 50, y: -0.05, z: 0}
+  m_LocalPosition: {x: 50, y: 1.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4384,7 +4626,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 36
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 2abf36ed96e4b7a4da12c92063b2664c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4423,7 +4665,7 @@ Transform:
   m_GameObject: {fileID: 1434159723}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 58, y: -0.05, z: 0}
+  m_LocalPosition: {x: 58, y: 1.14, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4536,8 +4778,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneExitTrigger2D
   nextSceneName: 12_Parque
   walkDirection: 1
-  delay: 0.2
-  fadeDuration: 1
+  delay: 2
+  fadeDuration: 2
 --- !u!61 &1438852482
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4610,7 +4852,7 @@ Transform:
   m_GameObject: {fileID: 1578034242}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 55.5, y: -0.05, z: 0}
+  m_LocalPosition: {x: 55.5, y: 1.14, z: 0}
   m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4703,7 +4945,7 @@ Transform:
   m_GameObject: {fileID: 1659296127}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.153656, y: -0.63434005, z: 0}
+  m_LocalPosition: {x: -7.19, y: -0.63434005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4721,8 +4963,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  narration: "A grade do parque! Alta demais... ou talvez n\xE3o?"
-  letterDelay: 0.04
+  narration: "A grade do parque! Mas \xE9 alta demais!"
+  letterDelay: 0.03
   punctuationPause: 0.3
   voiceSource: {fileID: 7154932976817998213}
   pitchVariation: 0.1
@@ -4815,7 +5057,7 @@ Transform:
   m_GameObject: {fileID: 1769108843}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 59.55, y: -0.04, z: 0}
+  m_LocalPosition: {x: 59.55, y: 1.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4868,7 +5110,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 36
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 2abf36ed96e4b7a4da12c92063b2664c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4907,7 +5149,7 @@ Transform:
   m_GameObject: {fileID: 1826613372}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 60, y: -0.05, z: 0}
+  m_LocalPosition: {x: 60, y: 1.14, z: 0}
   m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5404,7 +5646,7 @@ Transform:
   m_GameObject: {fileID: 2021805655}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 24, y: -0.05, z: 0}
+  m_LocalPosition: {x: 24, y: 1.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5630,7 +5872,7 @@ Transform:
   m_GameObject: {fileID: 2061718322}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 58.00152, y: 1.60108, z: 0}
+  m_LocalPosition: {x: 60.39, y: 1.60108, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5682,6 +5924,119 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.9583969, y: 40}
   m_EdgeRadius: 0
+--- !u!1 &2076997476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2076997477}
+  - component: {fileID: 2076997479}
+  - component: {fileID: 2076997478}
+  m_Layer: 0
+  m_Name: Narrador_Deusa
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2076997477
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076997476}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.53, y: -0.63434005, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6601470911768657228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2076997478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076997476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 147abcfdaeb9b224492004030e407c3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  narration: "Voc\xEA consegue Bigodes..."
+  letterDelay: 0.04
+  punctuationPause: 0.5
+  voiceSource: {fileID: 1121785752}
+  pitchVariation: 0.1
+  soundEveryNLetters: 2
+  fontSize: 60
+  textColor: {r: 0.9960785, g: 0.76470596, b: 0.9607844, a: 1}
+  glowColor: {r: 0.99607843, g: 0.7647059, b: 0.9607843, a: 1}
+  glowSize: 0.154
+  backgroundColor: {r: 0.06, g: 0.04, b: 0.12, a: 0.82}
+  font: {fileID: 11400000, guid: 230ff8ca72e7a564cb3a7134fe03a230, type: 2}
+  pixelFont: {fileID: 12800000, guid: bb2dffc07ad704a28aa9186221cc902e, type: 2}
+  pixelScale: 8
+  hideDelay: 1
+  fadeDuration: 0.4
+  showOnlyOnce: 1
+--- !u!60 &2076997479
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076997476}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -3.25, y: -3}
+      - {x: 3.25, y: -3}
+      - {x: 3.25, y: 3}
+      - {x: -3.25, y: 3}
+  m_UseDelaunayMesh: 1
 --- !u!1 &2092323532
 GameObject:
   m_ObjectHideFlags: 0
@@ -5748,9 +6103,9 @@ Transform:
   m_GameObject: {fileID: 2126242462}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 62.63014, y: -3.42, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 43.83, y: -3.42, z: 0}
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2041388236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5805,7 +6160,7 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 7d72638216df77c42bddc70f5c8ce14b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 31.31507, y: 18}
@@ -5941,7 +6296,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5328926306974692096, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.02
+      value: 1.18
       objectReference: {fileID: 0}
     - target: {fileID: 5328926306974692096, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5983,8 +6338,21 @@ PrefabInstance:
       propertyPath: m_PointLightOuterRadius
       value: 3.9508972
       objectReference: {fileID: 0}
+    - target: {fileID: 6591615398704129395, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6591615398704129395, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6591615398704129395, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5067680652751594230, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1181512991839390196, guid: fa7c9a6ef9a0ea74abc5307b8f0d3d93, type: 3}
@@ -6237,10 +6605,13 @@ Transform:
   - {fileID: 1537325594840143904}
   - {fileID: 6426027607120724316}
   - {fileID: 371810858702128657}
+  - {fileID: 1121785751}
   - {fileID: 776141080}
   - {fileID: 951143000}
   - {fileID: 32968030}
   - {fileID: 1659296128}
+  - {fileID: 2076997477}
+  - {fileID: 822237308}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &7154932976817998213
