@@ -18,10 +18,10 @@ MonoBehaviour:
     m_Value: 0
   threshold:
     m_OverrideState: 1
-    m_Value: 0.55
+    m_Value: 0.63
   intensity:
     m_OverrideState: 1
-    m_Value: 1.2
+    m_Value: 0.9
   scatter:
     m_OverrideState: 1
     m_Value: 0.432
@@ -30,7 +30,7 @@ MonoBehaviour:
     m_Value: 65472
   tint:
     m_OverrideState: 1
-    m_Value: {r: 0.96981126, g: 0.4885653, b: 0.4885653, a: 1}
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 1

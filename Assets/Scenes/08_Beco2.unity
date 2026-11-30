@@ -18959,7 +18959,7 @@ PrefabInstance:
     - target: {fileID: 3803900768381744079, guid: fa6e7a666b8cb7143aa4654329ac6cb4, type: 3}
       propertyPath: m_Resource
       value: 
-      objectReference: {fileID: 8300000, guid: 8261943d1ac2fac4ba812c50ced8bd06, type: 3}
+      objectReference: {fileID: 8300000, guid: 5d07644224fd6ac409ecdfb9867d00cd, type: 3}
     - target: {fileID: 7527791246574233408, guid: fa6e7a666b8cb7143aa4654329ac6cb4, type: 3}
       propertyPath: m_Name
       value: SceneStarter
