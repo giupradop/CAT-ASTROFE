@@ -2,6 +2,16 @@
 
 Jogo de plataforma 2D em pixel art feito em Unity. Bigode, um gato calico, é capturado por uma van e levado a um laboratório. Ele precisa escapar, sobreviver às ruas e a um parque vigiado por uma águia, e encontrar o caminho de volta para casa.
 
+## Só quero jogar
+
+Baixe a versão pronta para Windows na página de releases:
+
+**[Baixar BIGODE: A FUGA (Windows)](https://github.com/giupradop/CAT-ASTROFE/releases/latest)**
+
+Extraia o zip e abra o `CATASTROFE.exe`. Se o Windows avisar que "protegeu o computador", clique em **Mais informações** > **Executar assim mesmo**.
+
+O resto deste README é para quem quer abrir o projeto no Unity.
+
 ## Requisitos
 
 - **Unity 6000.6.0f1** (Unity 6.6), instalado pelo [Unity Hub](https://unity.com/download). Use exatamente essa versão: outra versão pode converter as cenas e causar conflitos.
@@ -40,6 +50,7 @@ Para testar uma fase específica, abra a cena dela em `Assets/Scenes` e aperte P
 | Correr (gasta a barra de fôlego) | Shift |
 | Sentar | S ou seta para baixo |
 | Interagir (comer, miar, entrar...) | E |
+| Pausar | Esc |
 
 ## Ordem das fases
 
