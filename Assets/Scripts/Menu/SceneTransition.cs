@@ -46,7 +46,18 @@ public class SceneTransition : MonoBehaviour
     {
         if (instance != null && instance != this)
         {
-            Destroy(gameObject);
+            // Only remove this duplicate component: the object it sits on (e.g. the menu's
+            // GameController, with the buttons and music) must stay alive.
+            Destroy(this);
+            return;
+        }
+
+        // Live on an object of our own: DontDestroyOnLoad on a shared object would carry
+        // the menu controller into every scene and break the menu when coming back to it.
+        if (GetComponents<Component>().Length > 2)
+        {
+            new GameObject("SceneTransition").AddComponent<SceneTransition>();
+            Destroy(this);
             return;
         }
 

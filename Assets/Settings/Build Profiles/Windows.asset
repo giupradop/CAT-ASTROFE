@@ -20,9 +20,54 @@ MonoBehaviour:
     rid: 3862493134455046144
   m_ActivePlatformGuid: 
   m_AdditionalPlatformBuildSettings: []
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
-  m_HasScriptingDefines: 0
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/00_Menu.unity
+    m_guid: 657a109d8686eb447afc2a87db917bc0
+  - m_enabled: 1
+    m_path: Assets/Scenes/01_Quarto.unity
+    m_guid: 99c9720ab356a0642a771bea13969a05
+  - m_enabled: 1
+    m_path: Assets/Scenes/02_Rua.unity
+    m_guid: 1d425f0072d974343ac84ac379b9d9d0
+  - m_enabled: 1
+    m_path: Assets/Scenes/03_Laboratorio.unity
+    m_guid: 58d97804035e01e4d89798b5a0187c9d
+  - m_enabled: 1
+    m_path: Assets/Scenes/04_Lab_Corredor.unity
+    m_guid: 296b8c9773f109842bf3e3ab056430f9
+  - m_enabled: 1
+    m_path: Assets/Scenes/05_Lab_Stealth.unity
+    m_guid: a25999b230aabc04c80bab162b6b8471
+  - m_enabled: 1
+    m_path: Assets/Scenes/06_Lab_Perseguicao.unity
+    m_guid: ea1af9645f835e9439505239c7142245
+  - m_enabled: 1
+    m_path: Assets/Scenes/07_Beco.unity
+    m_guid: 0628d826f6a245c428ae8e0d150da03c
+  - m_enabled: 1
+    m_path: Assets/Scenes/08_Beco2.unity
+    m_guid: 0a091157ad8f8e64c9587e906a298b54
+  - m_enabled: 1
+    m_path: Assets/Scenes/09_Esconderijo.unity
+    m_guid: 8ec3c756962ba654abf5c576b5907c30
+  - m_enabled: 1
+    m_path: Assets/Scenes/10_Sonho.unity
+    m_guid: b8a3e07109490a64e949d60187583cd0
+  - m_enabled: 1
+    m_path: Assets/Scenes/11_Despertar.unity
+    m_guid: 9b92745db942daa42aaa9b585ed33cdd
+  - m_enabled: 1
+    m_path: Assets/Scenes/12_Parque.unity
+    m_guid: 72dc3cd1f37e45b46a287c1801979f39
+  - m_enabled: 1
+    m_path: Assets/Scenes/13_Lar.unity
+    m_guid: 3728397518bd2774f9ee04a05408b84d
+  - m_enabled: 1
+    m_path: Assets/Scenes/14_Creditos.unity
+    m_guid: 80b15697f156f4a4198b43f9af5b2a8a
+  m_HasScriptingDefines: 1
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
     m_Settings: []
