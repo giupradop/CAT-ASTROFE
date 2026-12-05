@@ -17,6 +17,8 @@ O resto deste README é para quem quer abrir o projeto no Unity.
 - **Unity 6000.6.0f1** (Unity 6.6), instalado pelo [Unity Hub](https://unity.com/download). Use exatamente essa versão: outra versão pode converter as cenas e causar conflitos.
 - **Git** e **Git LFS**. As imagens, os sons e as fontes ficam no Git LFS. Sem ele, o projeto abre com imagens rosas ou faltando.
 - Windows (o projeto foi feito e testado em Windows).
+- [Drive](https://drive.google.com/drive/folders/1aXmMBOw6UFCoaaD0Wev6f4-K-AgQPPgD)
+- [GDD](https://docs.google.com/document/d/1M1aTOTSOswji2svLa89SGkEpidAuWjxpqVfYEm5qJoA/edit?usp=drivesdk)
 
 ## Como baixar
 
